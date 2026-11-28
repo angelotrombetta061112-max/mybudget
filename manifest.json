@@ -1,13 +1,11 @@
 {
-  "name": "MyBudget",
+  "name": "MyBudget 2.0",
   "short_name": "MyBudget",
-  "description": "Gestisci entrate, uscite e obiettivi di risparmio.",
+  "description": "Gestisci entrate, uscite, conti, budget e obiettivi di risparmio.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f3f6f4",
-  "theme_color": "#123b2b",
-  "icons": [
-    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
-  ]
+  "background_color": "#f2f5f3",
+  "theme_color": "#102f25",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
