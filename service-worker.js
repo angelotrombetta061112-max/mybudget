@@ -1,5 +1,5 @@
+const CACHE = "mybudget-cache-v4";
 
-const CACHE = "mybudget-cache-v3";
 const FILES = [
   "./",
   "./index.html",
@@ -19,7 +19,10 @@ self.addEventListener("activate", event => {
     caches.keys().then(keys =>
       Promise.all(
         keys
-          .filter(key => key.startsWith("mybudget-cache-") && key !== CACHE)
+          .filter(key =>
+            key.startsWith("mybudget-cache-") &&
+            key !== CACHE
+          )
           .map(key => caches.delete(key))
       )
     )
