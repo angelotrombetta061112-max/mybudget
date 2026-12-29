@@ -1,5 +1,5 @@
 {
-  "name": "MyBudget 2.0",
+  "name": "MyBudget Premium",
   "short_name": "MyBudget",
   "description": "Gestisci entrate, uscite, conti, budget e obiettivi di risparmio.",
   "start_url": "./index.html",
@@ -7,5 +7,12 @@
   "display": "standalone",
   "background_color": "#f2f5f3",
   "theme_color": "#102f25",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "icons": [
+    {
+      "src": "icon-v3.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
