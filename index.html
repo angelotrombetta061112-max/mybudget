@@ -1,656 +1,320 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101010">
-<meta name="description" content="MyBudget Premium - Gestione personale di budget, movimenti e risparmi.">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="description" content="MyBudget: gestisci entrate, uscite, budget e risparmi.">
 <title>MyBudget Premium</title>
-
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
 <style>
-:root{--g:#101010;--g2:#292929;--mint:#d9f5e4;--bg:#f4f5f4;--ink:#171717;--muted:#777;--line:#e8e8e8;--white:#fff;--red:#bd4141;--shadow:0 8px 28px #0000000c}
+:root{--bg:#f4f5f4;--card:#fff;--ink:#171a18;--muted:#777e79;--green:#153c2c;--green2:#246044;--mint:#e1eee6;--line:#e8ebe8;--red:#c94c4c;--gold:#c49b4b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:linear-gradient(135deg,#080808,#303030);color:white;padding:20px 17px 30px;border-radius:0 0 25px 25px}
-.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:23px;font-weight:850;display:flex;align-items:center;gap:10px}
-.logo{width:42px;height:42px;background:#d9f5e4;color:#101010;border-radius:13px;display:grid;place-items:center}
-.version{font-size:10px;border:1px solid #ffffff55;padding:6px 10px;border-radius:20px}
-main{max-width:1100px;margin:-12px auto 35px;padding:0 13px}
-.hero,.card{background:white;border-radius:19px;padding:18px;box-shadow:var(--shadow);margin-bottom:13px}
-.hero-top,.head,.itemline{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.eyebrow{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--muted)}
-.balance{font-size:clamp(29px,7vw,40px);font-weight:850;margin:7px 0 15px}
-.stats,.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.stat,.kpi{background:#f4f6f4;border-radius:13px;padding:12px}
-.stat span,.tiny{font-size:12px;color:var(--muted)}
-.stat b,.kpi b{display:block;font-size:18px;margin-top:5px}
-.pos{color:#238052}.neg{color:var(--red)}
-.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
-.btn{border:0;border-radius:12px;padding:12px;font:700 14px system-ui;cursor:pointer}
-.primary{background:#101010;color:white}
-.secondary{background:#e8f1eb;color:#17251c}
-.plain{background:#eee;color:#222}
-.danger{background:#fae9e9;color:#9b3030}
-.small{padding:7px 10px;font-size:12px}
-.nav{display:flex;gap:7px;overflow:auto;padding:3px 0 11px;scrollbar-width:none}
-.nav button{white-space:nowrap;border:0;border-radius:20px;padding:10px 13px;background:#e6e9e6;color:#405449;font-weight:700}
-.nav button.active{background:#101010;color:white}
-.panel{display:none}.panel.active{display:block}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-.card h2{font-size:16px;margin:0 0 13px}
-.muted{color:var(--muted)}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-.field.full{grid-column:1/-1}
-label{display:block;font-size:12px;font-weight:700;color:#536258;margin:3px 0}
-input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;color:var(--ink);margin:5px 0 10px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.chip{border:0;border-radius:18px;padding:7px 11px;background:#eef3ef;color:#42564a;font-size:12px;font-weight:700}
-.chip.active{background:#101010;color:white}
-.tx,.item{padding:12px 0;border-bottom:1px solid var(--line)}
-.tx{display:flex;justify-content:space-between;gap:10px}
-.tx-title{font-weight:750}.tx-sub{font-size:11px;color:var(--muted);margin-top:3px}
-.tx-right{text-align:right;white-space:nowrap;font-weight:800}
-.mini{display:flex;gap:5px;margin-top:5px}
-.mini button{border:0;background:#eee;border-radius:7px;padding:6px 9px;font-size:11px}
-.empty{text-align:center;padding:22px 6px;color:var(--muted);font-size:13px}
-.progress{height:9px;background:#e9efeb;border-radius:20px;overflow:hidden;margin:8px 0}
-.progress span{display:block;height:100%;background:#238052;border-radius:20px}
-.pill{font-size:10px;border-radius:20px;padding:4px 7px;background:#eef3ef}
-canvas{width:100%;height:210px;display:block}
-.notice{padding:11px 12px;border-radius:11px;background:#f3f7f4;color:#536258;font-size:12px;line-height:1.5}
-.foot{text-align:center;color:var(--muted);font-size:11px;padding:18px}
-dialog{border:0;border-radius:18px;padding:20px;width:min(93vw,510px);max-height:90vh;overflow:auto;box-shadow:0 15px 60px #0004}
-dialog::backdrop{background:#06140dcc}
-.modal-actions{display:flex;gap:8px;margin-top:8px}
-.modal-actions button{flex:1}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173d2d;color:white;padding:11px 16px;border-radius:30px;font-size:13px;z-index:10;display:none}
-.review{background:#f7f8f7;padding:13px;border-radius:13px;margin:10px 0}
-.stars{color:#c28b2b;letter-spacing:2px}
-@media(min-width:760px){
-.grid.two{grid-template-columns:1.1fr .9fr}
-.actions{grid-template-columns:repeat(4,1fr)}
-.nav{flex-wrap:wrap}
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{background:#101310;color:white;padding:18px 17px 16px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:12px}
+.logo{width:43px;height:43px;border-radius:13px;background:#e4eee6;color:#111;display:grid;place-items:center;font-size:23px;font-weight:900}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.5px}
+.sub{font-size:9px;letter-spacing:2px;color:#b8c7bd;margin-top:4px}
+.premium{margin-left:auto;border:1px solid #6b806f;border-radius:20px;padding:6px 9px;font-size:9px;letter-spacing:1px;color:#e5d2a5}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:76px;z-index:4}
+nav button{white-space:nowrap;border:0;background:#f2f4f2;color:#555;border-radius:20px;padding:9px 13px;font-size:12px}
+nav button.active{background:var(--green);color:white}
+main{max-width:900px;margin:auto;padding:18px 14px 90px}
+h1{font-size:23px;margin:5px 0 5px}
+h2{font-size:17px;margin:0 0 13px}
+h3{font-size:14px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px #00000005}
+.metric{font-size:23px;font-weight:800;margin-top:8px;overflow-wrap:anywhere}
+.metric-label{font-size:11px;color:var(--muted)}
+.green{color:var(--green2)}.red{color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--green);color:#fff;font-weight:700;font-size:12px}
+.btn.light{background:var(--mint);color:var(--green)}
+.btn.dark{background:#222}
+.btn.danger{background:#fae8e8;color:#a33}
+.btn.small{padding:7px 10px;font-size:11px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dfe4df;border-radius:11px;background:white;color:#222;margin:5px 0 12px;min-width:0}
+textarea{min-height:75px;resize:vertical}
+label{font-size:11px;font-weight:700;color:#59615b}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item-title{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.item-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.amount{font-size:13px;font-weight:800;white-space:nowrap}
+.pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#f0f2f0;font-size:10px;color:#555}
+.bar{height:9px;background:#edf0ed;border-radius:20px;overflow:hidden;margin:9px 0}
+.bar span{display:block;height:100%;background:var(--green2);border-radius:20px}
+.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
+footer{text-align:center;color:#8a918b;font-size:10px;padding:25px}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+.hidden{display:none!important}
+.notice{background:#fff8e9;border:1px solid #f0dfb8;padding:12px;border-radius:12px;font-size:11px;color:#6b542b;margin:12px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}main{padding-top:25px}}
 </style>
 </head>
-
 <body>
 <header>
-<div class="top">
-<div class="brand">
-<div class="logo">◈</div>
-<div>My<span style="color:#d9f5e4">Budget</span><small style="display:block;font-size:10px;letter-spacing:2px;opacity:.7">PREMIUM FINANCE</small></div>
-</div>
-<div class="version">PREMIUM</div>
-</div>
+ <div class="top">
+  <div class="logo">M</div>
+  <div><div class="brand">MyBudget</div><div class="sub">PREMIUM FINANCE</div></div>
+  <div class="premium">PREMIUM</div>
+ </div>
 </header>
-
-<main>
-<section class="hero">
-<div class="hero-top">
-<div>
-<div class="eyebrow">PATRIMONIO DISPONIBILE</div>
-<div class="balance" id="balance">€ 0,00</div>
-</div>
-<div>
-<label>Conto</label>
-<select id="accountFilter"><option value="all">Tutti i conti</option></select>
-</div>
-</div>
-<div class="stats">
-<div class="stat"><span>Entrate del mese</span><b class="pos" id="income">€ 0,00</b></div>
-<div class="stat"><span>Uscite del mese</span><b class="neg" id="expense">€ 0,00</b></div>
-</div>
-</section>
-
-<div class="actions">
-<button class="btn primary" id="addIncome">＋ Entrata</button>
-<button class="btn secondary" id="addExpense">－ Uscita</button>
-<button class="btn plain" id="quickTransfer">⇄ Trasferimento</button>
-<button class="btn plain" id="quickBudget">◷ Nuovo budget</button>
-</div>
-
-<nav class="nav">
-<button class="active" data-panel="home">Panoramica</button>
-<button data-panel="transactions">Movimenti</button>
-<button data-panel="budgets">Budget</button>
-<button data-panel="goals">Risparmi</button>
-<button data-panel="recurring">Ricorrenti</button>
-<button data-panel="accounts">Conti</button>
-<button data-panel="reports">Statistiche</button>
-<button data-panel="reviews">Recensioni</button>
-<button data-panel="settings">Altro</button>
+<nav id="nav">
+ <button class="active" data-page="home">Panoramica</button>
+ <button data-page="transactions">Movimenti</button>
+ <button data-page="budgets">Budget</button>
+ <button data-page="goals">Risparmi</button>
+ <button data-page="recurring">Ricorrenti</button>
+ <button data-page="accounts">Conti</button>
+ <button data-page="stats">Statistiche</button>
+ <button data-page="other">Altro</button>
+ <button data-page="reviews">Recensioni</button>
 </nav>
-
-<section id="home" class="panel active">
-<div class="grid two">
-<div>
-<section class="card">
-<h2>Ultimi movimenti</h2>
-<div id="recent"></div>
-</section>
-<section class="card">
-<h2>Andamento ultimi 6 mesi</h2>
-<canvas id="homeChart" width="720" height="230"></canvas>
-</section>
-</div>
-<div>
-<section class="card">
-<h2>Riepilogo del mese</h2>
-<div class="kpis">
-<div class="kpi"><span class="tiny">Differenza</span><b id="netMonth">€ 0,00</b></div>
-<div class="kpi"><span class="tiny">Movimenti</span><b id="monthCount">0</b></div>
-</div>
-<p class="notice" id="monthTip">Aggiungi i tuoi movimenti per iniziare.</p>
-</section>
-<section class="card"><h2>Budget da tenere d'occhio</h2><div id="homeBudgets"></div></section>
-<section class="card"><h2>Obiettivi</h2><div id="homeGoals"></div></section>
-</div>
-</div>
-</section>
-
-<section id="transactions" class="panel">
-<section class="card">
-<h2>Tutti i movimenti</h2>
-<div class="formgrid">
-<div><label>Cerca</label><input id="searchTx" placeholder="Descrizione o categoria"></div>
-<div><label>Mese</label><input id="monthFilter" type="month"></div>
-</div>
-<div class="tabs">
-<button class="chip active" data-filter="all">Tutti</button>
-<button class="chip" data-filter="income">Entrate</button>
-<button class="chip" data-filter="expense">Uscite</button>
-<button class="chip" data-filter="transfer">Trasferimenti</button>
-</div>
-<div id="transactionsList"></div>
-</section>
-</section>
-
-<section id="budgets" class="panel">
-<div class="grid two">
-<section class="card">
-<div class="head"><h2>Budget mensili</h2><button class="btn primary small" id="addBudget">＋ Crea</button></div>
-<label>Mese</label><input id="budgetMonth" type="month">
-<div id="budgetList"></div>
-</section>
-<section class="card"><h2>Riepilogo budget</h2><div id="budgetSummary"></div></section>
-</div>
-</section>
-
-<section id="goals" class="panel">
-<div class="grid two">
-<section class="card">
-<div class="head"><h2>I miei obiettivi</h2><button class="btn primary small" id="addGoal">＋ Crea</button></div>
-<div id="goalsList"></div>
-</section>
-<section class="card"><h2>Salvadanaio</h2><div class="kpi"><span class="tiny">Totale risparmiato</span><b id="savedTotal">€ 0,00</b></div></section>
-</div>
-</section>
-
-<section id="recurring" class="panel">
-<div class="grid two">
-<section class="card">
-<div class="head"><h2>Movimenti ricorrenti</h2><button class="btn primary small" id="addRecurring">＋ Aggiungi</button></div>
-<div id="recurringList"></div>
-</section>
-<section class="card"><h2>Promemoria</h2><div id="dueRecurring"></div></section>
-</div>
-</section>
-
-<section id="accounts" class="panel">
-<div class="grid two">
-<section class="card">
-<div class="head"><h2>I miei conti</h2><button class="btn primary small" id="addAccount">＋ Aggiungi</button></div>
-<div id="accountsList"></div>
-</section>
-<section class="card"><h2>Trasferimenti</h2><button class="btn secondary" id="transferFromAccounts">Nuovo trasferimento</button></section>
-</div>
-</section>
-
-<section id="reports" class="panel">
-<section class="card">
-<h2>Statistiche e analisi</h2>
-<input id="reportMonth" type="month">
-<div class="kpis">
-<div class="kpi"><span class="tiny">Entrate</span><b id="reportIncome">€ 0,00</b></div>
-<div class="kpi"><span class="tiny">Uscite</span><b id="reportExpense">€ 0,00</b></div>
-<div class="kpi"><span class="tiny">Risultato</span><b id="reportNet">€ 0,00</b></div>
-<div class="kpi"><span class="tiny">Risparmio %</span><b id="savingRate">0%</b></div>
-</div>
-</section>
-<div class="grid two">
-<section class="card"><h2>Entrate e uscite</h2><canvas id="reportChart" width="720" height="230"></canvas></section>
-<section class="card"><h2>Spese per categoria</h2><div id="categoryReport"></div></section>
-</div>
-</section>
-
-<section id="reviews" class="panel">
-<section class="card">
-<h2>Recensioni MyBudget</h2>
-<p class="notice">Condividi la tua esperienza e lascia una valutazione.</p>
-<label>Il tuo nome</label>
-<input id="reviewName" maxlength="35" placeholder="Nome">
-<label>Valutazione</label>
-<select id="reviewStars">
-<option value="5">★★★★★</option>
-<option value="4">★★★★☆</option>
-<option value="3">★★★☆☆</option>
-<option value="2">★★☆☆☆</option>
-<option value="1">★☆☆☆☆</option>
-</select>
-<label>La tua recensione</label>
-<textarea id="reviewText" maxlength="500" rows="4" placeholder="Scrivi la tua recensione..."></textarea>
-<button class="btn primary" id="sendReview" style="width:100%">Invia recensione</button>
-</section>
-<section class="card">
-<h2>Opinioni degli utenti</h2>
-<div id="reviewsList"></div>
-</section>
-</section>
-
-<section id="settings" class="panel">
-<div class="grid two">
-<section class="card">
-<h2>Categorie personalizzate</h2>
-<div id="categoriesList"></div>
-<button class="btn secondary" id="addCategory">＋ Aggiungi categoria</button>
-</section>
-<section class="card">
-<h2>Backup e sicurezza</h2>
-<button class="btn secondary" id="exportCsv" style="width:100%;margin-bottom:8px">Esporta CSV</button>
-<button class="btn secondary" id="backup" style="width:100%;margin-bottom:8px">Scarica backup completo</button>
-<label class="btn secondary">Ripristina backup JSON<input id="restore" type="file" accept="application/json" hidden></label>
-<p class="notice">I dati rimangono sul dispositivo.</p>
-</section>
-</div>
-</section>
-
-<div class="foot">MyBudget Premium · I tuoi dati, sotto il tuo controllo</div>
-</main>
-
-<dialog id="txDialog">
-<form id="txForm">
-<h2 id="txHeading">Nuovo movimento</h2>
-<input type="hidden" id="txId"><input type="hidden" id="txType">
-<label>Descrizione</label><input id="txDesc" required>
-<div class="formgrid">
-<div><label>Importo (€)</label><input id="txAmount" type="number" min=".01" step=".01" required></div>
-<div><label>Data</label><input id="txDate" type="date" required></div>
-<div><label>Categoria</label><select id="txCategory"></select></div>
-<div><label>Conto</label><select id="txAccount"></select></div>
-</div>
-<label>Note</label><input id="txNote">
-<div class="modal-actions"><button type="button" class="btn secondary" id="cancelTx">Annulla</button><button class="btn primary">Salva</button></div>
-</form>
-</dialog>
-
-<dialog id="goalDialog">
-<form id="goalForm">
-<h2>Obiettivo di risparmio</h2>
-<label>Nome</label><input id="goalName" required>
-<label>Traguardo (€)</label><input id="goalTarget" type="number" min=".01" step=".01" required>
-<label>Già risparmiato (€)</label><input id="goalSaved" type="number" min="0" value="0" required>
-<div class="modal-actions"><button type="button" class="btn secondary" id="cancelGoal">Annulla</button><button class="btn primary">Crea</button></div>
-</form>
-</dialog>
-
-<dialog id="budgetDialog">
-<form id="budgetForm">
-<h2>Budget mensile</h2>
-<label>Categoria</label><select id="budgetCategory"></select>
-<label>Limite (€)</label><input id="budgetLimit" type="number" min=".01" step=".01" required>
-<label>Mese</label><input id="budgetDate" type="month" required>
-<div class="modal-actions"><button type="button" class="btn secondary" id="cancelBudget">Annulla</button><button class="btn primary">Salva</button></div>
-</form>
-</dialog>
-
-<dialog id="accountDialog">
-<form id="accountForm">
-<h2>Nuovo conto</h2>
-<label>Nome</label><input id="accountName" required>
-<label>Saldo iniziale</label><input id="accountOpening" type="number" step=".01" value="0">
-<div class="modal-actions"><button type="button" class="btn secondary" id="cancelAccount">Annulla</button><button class="btn primary">Crea</button></div>
-</form>
-</dialog>
-
-<dialog id="recurringDialog">
-<form id="recurringForm">
-<h2>Nuovo promemoria</h2>
-<label>Descrizione</label><input id="recDesc" required>
-<label>Tipo</label><select id="recType"><option value="expense">Uscita</option><option value="income">Entrata</option></select>
-<label>Importo</label><input id="recAmount" type="number" min=".01" step=".01" required>
-<label>Categoria</label><select id="recCategory"></select>
-<label>Conto</label><select id="recAccount"></select>
-<label>Frequenza</label><select id="recFrequency"><option value="weekly">Settimanale</option><option value="monthly">Mensile</option><option value="yearly">Annuale</option></select>
-<label>Prossima data</label><input id="recNext" type="date" required>
-<div class="modal-actions"><button type="button" class="btn secondary" id="cancelRecurring">Annulla</button><button class="btn primary">Crea</button></div>
-</form>
-</dialog>
-
-<dialog id="transferDialog">
-<form id="transferForm">
-<h2>Trasferimento</h2>
-<label>Importo</label><input id="transferAmount" type="number" min=".01" step=".01" required>
-<label>Da</label><select id="transferFrom"></select>
-<label>A</label><select id="transferTo"></select>
-<label>Data</label><input id="transferDate" type="date" required>
-<div class="modal-actions"><button type="button" class="btn secondary" id="cancelTransfer">Annulla</button><button class="btn primary">Registra</button></div>
-</form>
-</dialog>
-
-<div class="toast" id="toast"></div>
+<main id="app"></main>
+<footer>I tuoi dati, sotto il tuo controllo · MyBudget Premium</footer>
 
 <script>
-const KEY='mybudget_v2',OLD='mybudget_v1';
-const defaults={transactions:[],goals:[],categories:{income:['Stipendio','Regali','Extra'],expense:['Casa','Alimentari','Trasporti','Salute','Svago','Bollette','Altro']},accounts:[{id:1,name:'Conto principale',opening:0}],budgets:[],recurring:[]};
-let data,filter='all',accountFilter='all';
-const $=id=>document.getElementById(id);
-const today=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
-const currentMonth=()=>today().slice(0,7);
-const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(n)||0);
-const clone=x=>JSON.parse(JSON.stringify(x));
+"use strict";
 
+const KEY="mybudget_v2";
+const OLD="mybudget_v1";
+const defaults={
+ transactions:[],
+ accounts:[{id:"cash",name:"Contanti",balance:0}],
+ budgets:[],
+ goals:[],
+ recurring:[],
+ categories:{
+  income:["Stipendio","Paghetta","Regali","Altro"],
+  expense:["Alimentari","Trasporti","Abbonamenti","Svago","Shopping","Casa","Altro"]
+ }
+};
+
+function clone(x){return JSON.parse(JSON.stringify(x))}
 function normalize(d){
-let x={...clone(defaults),...(d||{})};
-x.categories={income:[...new Set([...(d?.categories?.income||defaults.categories.income)])],expense:[...new Set([...(d?.categories?.expense||defaults.categories.expense)])]};
-x.accounts=Array.isArray(d?.accounts)&&d.accounts.length?d.accounts:clone(defaults.accounts);
-x.budgets=Array.isArray(d?.budgets)?d.budgets:[];
-x.recurring=Array.isArray(d?.recurring)?d.recurring:[];
-x.transactions=Array.isArray(d?.transactions)?d.transactions.map(t=>({...t,accountId:t.accountId||x.accounts[0].id,note:t.note||''})):[];
-x.goals=Array.isArray(d?.goals)?d.goals:[];
-return x;
+ const x={...clone(defaults),...(d||{})};
+ x.transactions=Array.isArray(x.transactions)?x.transactions:[];
+ x.accounts=Array.isArray(x.accounts)&&x.accounts.length?x.accounts:clone(defaults.accounts);
+ x.budgets=Array.isArray(x.budgets)?x.budgets:[];
+ x.goals=Array.isArray(x.goals)?x.goals:[];
+ x.recurring=Array.isArray(x.recurring)?x.recurring:[];
+ x.categories={
+  income:[...new Set([...(d?.categories?.income||defaults.categories.income)])],
+  expense:[...new Set([...(d?.categories?.expense||defaults.categories.expense)])]
+ };
+ return x;
 }
-
+let data;
 try{
-let raw=localStorage.getItem(KEY);
-if(raw)data=normalize(JSON.parse(raw));
-else{
-let old=localStorage.getItem(OLD);
-data=normalize(old?JSON.parse(old):defaults);
-localStorage.setItem(KEY,JSON.stringify(data));
-}
+ const raw=localStorage.getItem(KEY);
+ const old=localStorage.getItem(OLD);
+ data=normalize(raw?JSON.parse(raw):old?JSON.parse(old):defaults);
+ if(!raw)localStorage.setItem(KEY,JSON.stringify(data));
 }catch(e){data=normalize(defaults)}
-
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
-function monthTotals(k,acc='all'){
-let a=data.transactions.filter(t=>t.type!=='transfer'&&t.date?.slice(0,7)===k&&(acc==='all'||String(t.accountId)===String(acc)));
-return{i:a.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),e:a.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0),count:a.length};
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function money(n){return new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"}).format(Number(n)||0)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function today(){return new Date().toISOString().slice(0,10)}
+function month(){return today().slice(0,7)}
+function totalBalance(){return data.accounts.reduce((s,a)=>s+(Number(a.balance)||0),0)}
+function monthTx(){return data.transactions.filter(t=>(t.date||"").slice(0,7)===month())}
+function totals(list){
+ return list.reduce((o,t)=>{if(t.type==="income")o.income+=Number(t.amount)||0;else if(t.type==="expense")o.expense+=Number(t.amount)||0;return o},{income:0,expense:0});
 }
-function accountBalance(id){
-let a=data.accounts.find(x=>String(x.id)===String(id)),n=Number(a?.opening)||0;
-data.transactions.forEach(t=>{
-if(t.type==='transfer'){
-if(String(t.fromAccount)===String(id))n-=t.amount;
-if(String(t.toAccount)===String(id))n+=t.amount;
-}else if(String(t.accountId)===String(id)){
-if(t.type==='income')n+=t.amount;
-if(t.type==='expense')n-=t.amount;
+function txAmount(t){return (t.type==="expense"?"-":t.type==="income"?"+":"↔ ")+money(t.amount)}
+function accountName(id){return data.accounts.find(a=>a.id===id)?.name||"Conto"}
+function page(p){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
+ if(p==="home")home();
+ if(p==="transactions")transactions();
+ if(p==="budgets")budgets();
+ if(p==="goals")goals();
+ if(p==="recurring")recurring();
+ if(p==="accounts")accounts();
+ if(p==="stats")stats();
+ if(p==="other")other();
+ if(p==="reviews")reviews();
 }
+document.getElementById("nav").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-page]");if(b)page(b.dataset.page);
 });
-return n;
+function set(html){document.getElementById("app").innerHTML=html}
+function formField(label,name,type="text",value="",extra=""){
+ return `<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${extra} required></label>`;
 }
-function totalBalance(){return data.accounts.reduce((s,a)=>s+accountBalance(a.id),0)}
-function txLabel(t){return t.type==='income'?'Entrata':t.type==='expense'?'Uscita':'Trasferimento'}
-
-function render(){
-let m=monthTotals(currentMonth(),accountFilter);
-$('balance').textContent=money(accountFilter==='all'?totalBalance():accountBalance(accountFilter));
-$('income').textContent=money(m.i);
-$('expense').textContent=money(m.e);
-$('accountFilter').innerHTML='<option value="all">Tutti i conti</option>'+data.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
-$('accountFilter').value=accountFilter;
-$('recent').innerHTML=txHTML([...data.transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5),false);
-let net=m.i-m.e;
-$('netMonth').textContent=money(net);
-$('netMonth').className=net>=0?'pos':'neg';
-$('monthCount').textContent=m.count;
-$('monthTip').textContent=m.count?(net>=0?'Questo mese sei in positivo.':'Questo mese le uscite superano le entrate.'):'Aggiungi i tuoi movimenti per iniziare.';
-renderBudgets();renderGoals();renderRecurring();renderAccounts();renderCategories();renderTransactions();renderReports();drawChart($('homeChart'));
+function accountOptions(){
+ return data.accounts.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("");
 }
-
-function txHTML(list,actions=true){
-return list.length?list.map(t=>`<div class="tx"><div style="min-width:0"><div class="tx-title">${esc(t.desc)}</div><div class="tx-sub">${esc(t.category||txLabel(t))} · ${esc(t.date)}</div>${t.note?`<div class="tx-sub">${esc(t.note)}</div>`:''}${actions?`<div class="mini"><button onclick="editTx(${t.id})">Modifica</button><button onclick="deleteTx(${t.id})">Elimina</button></div>`:''}</div><div class="tx-right ${t.type==='income'?'pos':t.type==='expense'?'neg':''}">${t.type==='income'?'+':t.type==='expense'?'−':''} ${money(t.amount)}</div></div>`).join(''):'<div class="empty">Nessun movimento.</div>';
+function home(){
+ const t=totals(monthTx());
+ const recent=[...data.transactions].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5);
+ set(`<h1>La tua panoramica</h1><div class="muted">La situazione dei tuoi soldi, in un unico posto.</div>
+ <div class="grid">
+  <div class="card"><div class="metric-label">Patrimonio disponibile</div><div class="metric">${money(totalBalance())}</div></div>
+  <div class="card"><div class="metric-label">Entrate del mese</div><div class="metric green">${money(t.income)}</div></div>
+  <div class="card"><div class="metric-label">Uscite del mese</div><div class="metric red">${money(t.expense)}</div></div>
+  <div class="card"><div class="metric-label">Differenza mensile</div><div class="metric">${money(t.income-t.expense)}</div></div>
+ </div>
+ <div class="actions"><button class="btn" onclick="quickTx('income')">＋ Entrata</button><button class="btn dark" onclick="quickTx('expense')">− Uscita</button><button class="btn light" onclick="quickTx('transfer')">⇄ Trasferimento</button></div>
+ <div class="card"><h2>Ultimi movimenti</h2>${recent.length?recent.map(txRow).join(""):'<div class="empty">Ancora nessun movimento.</div>'}</div>
+ <div class="card"><h2>Riepilogo del mese</h2><div class="item"><span>Entrate</span><b class="green">${money(t.income)}</b></div><div class="item"><span>Uscite</span><b class="red">${money(t.expense)}</b></div><div class="item"><span>Risultato</span><b>${money(t.income-t.expense)}</b></div></div>
+ <div class="card"><h2>I tuoi obiettivi</h2>${data.goals.length?data.goals.slice(0,3).map(goalRow).join(""):'<div class="empty">Aggiungi un obiettivo di risparmio.</div>'}</div>`);
 }
-function fillSelect(id,items,selected){
-$(id).innerHTML=items.map(x=>`<option value="${esc(x.value)}" ${String(x.value)===String(selected)?'selected':''}>${esc(x.label)}</option>`).join('');
+function txRow(t){
+ return `<div class="item"><div style="min-width:0"><div class="item-title">${esc(t.desc||"Movimento")}</div><div class="item-sub">${esc(t.category||"Altro")} · ${esc(t.date||"")} · ${esc(accountName(t.account))}</div></div><div class="amount ${t.type==="income"?"green":t.type==="expense"?"red":""}">${txAmount(t)}</div></div>`;
 }
-function accountOptions(id,selected){
-fillSelect(id,data.accounts.map(a=>({value:a.id,label:a.name})),selected??data.accounts[0]?.id)
+function quickTx(type){
+ set(`<h1>${type==="income"?"Nuova entrata":type==="expense"?"Nuova uscita":"Trasferimento"}</h1>
+ <div class="card"><form id="txform">
+ <input type="hidden" name="type" value="${type}">
+ ${formField("Descrizione","desc")}
+ <div class="formgrid">${formField("Importo (€)","amount","number","","step=\"0.01\" min=\"0.01\"")}${formField("Data","date","date",today())}</div>
+ ${type!=="transfer"?`<label>Categoria<select name="category">${(data.categories[type]||[]).map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>`:""}
+ <label>${type==="transfer"?"Da conto":"Conto"}<select name="account">${accountOptions()}</select></label>
+ ${type==="transfer"?`<label>A conto<select name="toAccount">${accountOptions()}</select></label>`:""}
+ <label>Nota (facoltativa)<textarea name="note"></textarea></label>
+ <div class="actions"><button class="btn" type="submit">Salva movimento</button><button class="btn light" type="button" onclick="page('home')">Annulla</button></div>
+ </form></div>`);
+ document.getElementById("txform").onsubmit=saveTx;
 }
-function categoryOptions(id,type,selected){
-fillSelect(id,(data.categories[type]||[]).map(c=>({value:c,label:c})),selected)
+function saveTx(e){
+ e.preventDefault();const f=new FormData(e.target);
+ const type=f.get("type"),amount=Number(f.get("amount")),account=f.get("account");
+ if(!Number.isFinite(amount)||amount<=0)return alert("Inserisci un importo valido.");
+ if(type==="transfer"&&account===f.get("toAccount"))return alert("Scegli due conti diversi.");
+ const tx={id:id(),type,desc:f.get("desc"),amount,date:f.get("date"),category:f.get("category")||"Trasferimento",account,note:f.get("note")||""};
+ data.transactions.push(tx);
+ const a=data.accounts.find(x=>x.id===account);
+ if(a){if(type==="income")a.balance+=amount;if(type==="expense")a.balance-=amount;if(type==="transfer")a.balance-=amount}
+ if(type==="transfer"){
+  const b=data.accounts.find(x=>x.id===f.get("toAccount"));if(b)b.balance+=amount;
+  tx.toAccount=f.get("toAccount");
+ }
+ save();page("transactions");
 }
-
-function openTx(type,t){
-$('txHeading').textContent=t?'Modifica movimento':type==='income'?'Nuova entrata':'Nuova uscita';
-$('txId').value=t?.id||'';
-$('txType').value=t?.type||type;
-$('txDesc').value=t?.desc||'';
-$('txAmount').value=t?.amount||'';
-$('txDate').value=t?.date||today();
-$('txNote').value=t?.note||'';
-categoryOptions('txCategory',t?.type||type,t?.category);
-accountOptions('txAccount',t?.accountId);
-$('txDialog').showModal();
+function transactions(){
+ const list=[...data.transactions].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ set(`<h1>Movimenti</h1><div class="muted">Tieni sotto controllo entrate, uscite e trasferimenti.</div>
+ <div class="actions"><button class="btn" onclick="quickTx('income')">＋ Entrata</button><button class="btn dark" onclick="quickTx('expense')">− Uscita</button><button class="btn light" onclick="quickTx('transfer')">⇄ Trasferimento</button></div>
+ <div class="card"><input id="txsearch" placeholder="Cerca un movimento..."><select id="txfilter"><option value="all">Tutti i movimenti</option><option value="income">Entrate</option><option value="expense">Uscite</option><option value="transfer">Trasferimenti</option></select><div id="txlist">${list.length?list.map((t)=>txRow(t)+`<div style="text-align:right"><button class="btn small danger" onclick="deleteTx('${t.id}')">Elimina</button></div>`).join(""):'<div class="empty">Nessun movimento presente.</div>'}</div></div>`);
+ const render=()=>{
+  const q=document.getElementById("txsearch").value.toLowerCase(),f=document.getElementById("txfilter").value;
+  const filtered=list.filter(t=>(f==="all"||t.type===f)&&(`${t.desc} ${t.category} ${t.note}`.toLowerCase().includes(q)));
+  document.getElementById("txlist").innerHTML=filtered.length?filtered.map(t=>txRow(t)+`<div style="text-align:right"><button class="btn small danger" onclick="deleteTx('${t.id}')">Elimina</button></div>`).join(""):'<div class="empty">Nessun risultato.</div>';
+ };
+ document.getElementById("txsearch").oninput=render;document.getElementById("txfilter").onchange=render;
 }
-
-$('addIncome').onclick=()=>openTx('income');
-$('addExpense').onclick=()=>openTx('expense');
-$('cancelTx').onclick=()=>$('txDialog').close();
-
-$('txForm').onsubmit=e=>{
-e.preventDefault();
-let id=Number($('txId').value);
-let obj={
-id:id||Date.now(),
-type:$('txType').value,
-desc:$('txDesc').value.trim(),
-amount:Number($('txAmount').value),
-category:$('txCategory').value,
-date:$('txDate').value,
-accountId:Number($('txAccount').value),
-note:$('txNote').value.trim()
-};
-if(id)data.transactions=data.transactions.map(t=>t.id===id?obj:t);
-else data.transactions.push(obj);
-$('txDialog').close();
-save();
-toast('Movimento salvato');
-};
-
-window.editTx=id=>{
-let t=data.transactions.find(x=>x.id===id);
-if(t)openTx(t.type,t);
-};
-
-window.deleteTx=id=>{
-if(confirm('Eliminare questo movimento?')){
-data.transactions=data.transactions.filter(t=>t.id!==id);
-save();
+function deleteTx(key){
+ if(!confirm("Eliminare questo movimento? Il saldo del conto verrà aggiornato."))return;
+ const t=data.transactions.find(x=>x.id===key);if(!t)return;
+ const a=data.accounts.find(x=>x.id===t.account);
+ if(a){if(t.type==="income")a.balance-=Number(t.amount);if(t.type==="expense")a.balance+=Number(t.amount);if(t.type==="transfer")a.balance+=Number(t.amount)}
+ if(t.type==="transfer"){const b=data.accounts.find(x=>x.id===t.toAccount);if(b)b.balance-=Number(t.amount)}
+ data.transactions=data.transactions.filter(x=>x.id!==key);save();transactions();
 }
-};
-
-document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>go(b.dataset.panel));
-
-function go(id){
-document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
-document.querySelectorAll('[data-panel]').forEach(b=>b.classList.toggle('active',b.dataset.panel===id));
-if(id==='transactions')renderTransactions();
+function budgets(){
+ set(`<h1>Budget</h1><div class="muted">Imposta limiti mensili per le tue categorie.</div>
+ <div class="card"><h2>Nuovo budget</h2><form id="budgetform">${formField("Categoria","category")}<div class="formgrid">${formField("Limite (€)","limit","number","","step=\"0.01\" min=\"0.01\"")}${formField("Mese","month","month",month())}</div><button class="btn">Aggiungi budget</button></form></div>
+ <div class="card"><h2>I tuoi budget</h2>${data.budgets.length?data.budgets.map(b=>{
+ const spent=data.transactions.filter(t=>t.type==="expense"&&t.category===b.category&&(t.date||"").slice(0,7)===b.month).reduce((s,t)=>s+Number(t.amount),0);
+ const pct=Math.min(100,spent/(Number(b.limit)||1)*100);
+ return `<div style="padding:10px 0"><div class="item"><b>${esc(b.category)}</b><span>${money(spent)} / ${money(b.limit)}</span></div><div class="bar"><span style="width:${pct}%"></span></div><div class="item-sub">${esc(b.month)} · ${Math.round(pct)}% utilizzato</div><button class="btn small danger" onclick="removeItem('budgets','${b.id}')">Elimina</button></div>`;
+ }).join(""):'<div class="empty">Non hai ancora creato budget.</div>'}</div>`);
+ document.getElementById("budgetform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);data.budgets.push({id:id(),category:f.get("category"),limit:Number(f.get("limit")),month:f.get("month")});save();budgets()};
 }
-
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
-filter=b.dataset.filter;
-document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));
-renderTransactions();
-});
-
-$('searchTx').oninput=renderTransactions;
-$('monthFilter').onchange=renderTransactions;
-$('accountFilter').onchange=()=>{
-accountFilter=$('accountFilter').value;
-render();
-};
-
-function renderTransactions(){
-let q=$('searchTx').value.toLowerCase();
-let month=$('monthFilter').value;
-
-let list=[...data.transactions].filter(t=>
-(filter==='all'||t.type===filter)&&
-(!month||t.date.startsWith(month))&&
-(!q||(t.desc+' '+t.category+' '+(t.note||'')).toLowerCase().includes(q))&&
-(accountFilter==='all'||String(t.accountId)===String(accountFilter))
-).sort((a,b)=>b.date.localeCompare(a.date));
-
-$('transactionsList').innerHTML=txHTML(list);
+function goals(){
+ set(`<h1>Risparmi</h1><div class="muted">Segui i tuoi obiettivi di risparmio.</div>
+ <div class="card"><h2>Nuovo obiettivo</h2><form id="goalform">${formField("Nome obiettivo","name")}<div class="formgrid">${formField("Importo da raggiungere (€)","target","number","","min=\"0.01\" step=\"0.01\"")}${formField("Importo già risparmiato (€)","saved","number","0","min=\"0\" step=\"0.01\"")}</div><button class="btn">Crea obiettivo</button></form></div>
+ <div class="card"><h2>I tuoi obiettivi</h2>${data.goals.length?data.goals.map(goalRow).join(""):'<div class="empty">Nessun obiettivo ancora.</div>'}</div>`);
+ document.getElementById("goalform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);data.goals.push({id:id(),name:f.get("name"),target:Number(f.get("target")),saved:Number(f.get("saved"))});save();goals()};
 }
-
-$('addGoal').onclick=()=>$('goalDialog').showModal();
-$('cancelGoal').onclick=()=>$('goalDialog').close();
-
-$('goalForm').onsubmit=e=>{
-e.preventDefault();
-data.goals.push({
-id:Date.now(),
-name:$('goalName').value.trim(),
-target:Number($('goalTarget').value),
-saved:Number($('goalSaved').value)
-});
-$('goalDialog').close();
-$('goalForm').reset();
-save();
-};
-
-window.goalAdd=id=>{
-let g=data.goals.find(x=>x.id===id);
-let n=Number(prompt('Quanto vuoi aggiungere? (€)','10'));
-if(g&&n>0){
-g.saved+=n;
-save();
+function goalRow(g){
+ const p=Math.min(100,(Number(g.saved)||0)/(Number(g.target)||1)*100);
+ return `<div style="padding:10px 0"><div class="item"><b>${esc(g.name)}</b><span>${money(g.saved)} / ${money(g.target)}</span></div><div class="bar"><span style="width:${p}%"></span></div><div class="actions"><button class="btn small light" onclick="addSaving('${g.id}')">＋ Aggiungi risparmio</button><button class="btn small danger" onclick="removeItem('goals','${g.id}')">Elimina</button></div></div>`;
 }
-};
-
-window.goalDel=id=>{
-if(confirm('Eliminare obiettivo?')){
-data.goals=data.goals.filter(g=>g.id!==id);
-save();
+function addSaving(key){
+ const g=data.goals.find(x=>x.id===key);if(!g)return;
+ const n=Number(prompt("Quanto vuoi aggiungere ai risparmi? (€)"));if(!Number.isFinite(n)||n<=0)return;
+ g.saved=(Number(g.saved)||0)+n;save();goals();
 }
-};
-
-function renderGoals(){
-$('goalsList').innerHTML=data.goals.map(g=>`
-<div class="item">
-<div class="itemline"><b>${esc(g.name)}</b><span>${money(g.saved)} / ${money(g.target)}</span></div>
-<div class="progress"><span style="width:${Math.min(100,g.saved/g.target*100)}%"></span></div>
-<button class="chip" onclick="goalAdd(${g.id})">＋ Aggiungi</button>
-<button class="chip" onclick="goalDel(${g.id})">Elimina</button>
-</div>`).join('')||'<div class="empty">Nessun obiettivo.</div>';
-
-$('homeGoals').innerHTML=data.goals.slice(0,3).map(g=>`
-<div class="item"><b>${esc(g.name)}</b>
-<div class="progress"><span style="width:${Math.min(100,g.saved/g.target*100)}%"></span></div>
-</div>`).join('');
-
-$('savedTotal').textContent=money(data.goals.reduce((s,g)=>s+g.saved,0));
+function recurring(){
+ set(`<h1>Ricorrenti</h1><div class="muted">Promemoria per entrate e spese ripetute. Non vengono effettuati pagamenti automatici.</div>
+ <div class="card"><h2>Nuovo promemoria</h2><form id="recform">${formField("Descrizione","desc")}<div class="formgrid"><label>Tipo<select name="type"><option value="expense">Uscita</option><option value="income">Entrata</option></select></label>${formField("Importo (€)","amount","number","","min=\"0.01\" step=\"0.01\"")}</div><label>Frequenza<select name="frequency"><option>Ogni settimana</option><option>Ogni mese</option><option>Ogni anno</option></select></label>${formField("Prossima data","date","date",today())}<button class="btn">Aggiungi promemoria</button></form></div>
+ <div class="card"><h2>I tuoi promemoria</h2>${data.recurring.length?data.recurring.map(r=>`<div class="item"><div><b>${esc(r.desc)}</b><div class="item-sub">${esc(r.frequency)} · ${esc(r.date)}</div></div><div><b>${money(r.amount)}</b><br><button class="btn small danger" onclick="removeItem('recurring','${r.id}')">Elimina</button></div></div>`).join(""):'<div class="empty">Nessun promemoria.</div>'}</div>`);
+ document.getElementById("recform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);data.recurring.push({id:id(),desc:f.get("desc"),type:f.get("type"),amount:Number(f.get("amount")),frequency:f.get("frequency"),date:f.get("date")});save();recurring()};
 }
-
-$('addBudget').onclick=openBudget;
-$('quickBudget').onclick=()=>{
-go('budgets');
-openBudget();
-};
-$('cancelBudget').onclick=()=>$('budgetDialog').close();
-
-function openBudget(){
-categoryOptions('budgetCategory','expense');
-$('budgetDate').value=$('budgetMonth').value||currentMonth();
-$('budgetDialog').showModal();
+function accounts(){
+ set(`<h1>Conti</h1><div class="muted">Gestisci i tuoi conti e i relativi saldi.</div>
+ <div class="card"><h2>Aggiungi conto</h2><form id="accountform">${formField("Nome conto","name")}<div class="formgrid">${formField("Saldo iniziale (€)","balance","number","0","step=\"0.01\"")}</div><button class="btn">Aggiungi conto</button></form></div>
+ <div class="card"><h2>I tuoi conti</h2>${data.accounts.map(a=>`<div class="item"><div><b>${esc(a.name)}</b><div class="item-sub">Saldo disponibile</div></div><div class="amount">${money(a.balance)}</div></div>`).join("")}<hr><div class="item"><b>Totale</b><b>${money(totalBalance())}</b></div></div>`);
+ document.getElementById("accountform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);data.accounts.push({id:id(),name:f.get("name"),balance:Number(f.get("balance"))||0});save();accounts()};
 }
-
-$('budgetForm').onsubmit=e=>{
-e.preventDefault();
-let cat=$('budgetCategory').value;
-let month=$('budgetDate').value;
-let limit=Number($('budgetLimit').value);
-let old=data.budgets.find(b=>b.category===cat&&b.month===month);
-if(old)old.limit=limit;
-else data.budgets.push({id:Date.now(),category:cat,month,limit});
-$('budgetDialog').close();
-save();
-};
-
-$('budgetMonth').value=currentMonth();
-$('budgetMonth').onchange=renderBudgets;
-
-window.budgetDel=id=>{
-data.budgets=data.budgets.filter(b=>b.id!==id);
-save();
-};
-
-function renderBudgets(){
-let month=$('budgetMonth').value||currentMonth();
-let items=data.budgets.filter(b=>b.month===month);
-
-let spent=b=>data.transactions
-.filter(t=>t.type==='expense'&&t.category===b.category&&t.date.startsWith(b.month))
-.reduce((s,t)=>s+t.amount,0);
-
-$('budgetList').innerHTML=items.map(b=>{
-let s=spent(b);
-let pct=s/b.limit*100;
-return `<div class="item">
-<b>${esc(b.category)}</b>
-<span class="tiny">${money(s)} / ${money(b.limit)}</span>
-<div class="progress"><span style="width:${Math.min(100,pct)}%"></span></div>
-<button class="chip" onclick="budgetDel(${b.id})">Elimina</button>
-</div>`;
-}).join('')||'<div class="empty">Nessun budget.</div>';
-
-$('budgetSummary').textContent=items.length?
-`Limiti totali: ${money(items.reduce((s,b)=>s+b.limit,0))}`:
-'Crea un budget.';
-
-$('homeBudgets').innerHTML=data.budgets
-.filter(b=>b.month===currentMonth()).slice(0,4)
-.map(b=>`<div class="item"><b>${esc(b.category)}</b></div>`)
-.join('')||'<div class="empty">Nessun budget.</div>';
+function stats(){
+ const t=totals(monthTx()),by={};
+ data.transactions.filter(x=>x.type==="expense"&&(x.date||"").slice(0,7)===month()).forEach(x=>by[x.category||"Altro"]=(by[x.category||"Altro"]||0)+Number(x.amount));
+ const max=Math.max(1,...Object.values(by));
+ set(`<h1>Statistiche</h1><div class="muted">Riepilogo dei tuoi movimenti.</div>
+ <div class="grid"><div class="card"><div class="metric-label">Entrate mese</div><div class="metric green">${money(t.income)}</div></div><div class="card"><div class="metric-label">Uscite mese</div><div class="metric red">${money(t.expense)}</div></div></div>
+ <div class="card"><h2>Spese per categoria · ${month()}</h2>${Object.keys(by).length?
+                                                    h?Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="padding:8px 0"><div class="item"><span>${esc(k)}</span><b>${money(v)}</b></div><div class="bar"><span style="width:${v/max*100}%"></span></div></div>`).join(""):'<div class="empty">Non ci sono ancora spese registrate questo mese.</div>'}</div>
+ <div class="card"><h2>Ultimi 6 mesi</h2>${Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);const m=d.toISOString().slice(0,7);const z=totals(data.transactions.filter(x=>(x.date||"").slice(0,7)===m));return `<div class="item"><span>${m}</span><span class="green">+${money(z.income)}</span><span class="red">-${money(z.expense)}</span></div>`}).join("")}</div>`);
 }
-
-$('addAccount').onclick=()=>$('accountDialog').showModal();
-$('cancelAccount').onclick=()=>$('accountDialog').close();
-
-$('accountForm').onsubmit=e=>{
-e.preventDefault();
-data.accounts.push({
-id:Date.now(),
-name:$('accountName').value.trim(),
-opening:Number($('accountOpening').value)
-});
-$('accountDialog').close();
-$('accountForm').reset();
-save();
-};
-
-window.accountDel=id=>{
-if(data.accounts.length<2){
-alert('Devi mantenere almeno un conto.');
-return;
+function other(){
+ set(`<h1>Altro</h1><div class="muted">Impostazioni e gestione dei tuoi dati.</div>
+ <div class="card"><h2>Esporta backup</h2><p class="muted">Scarica una copia dei tuoi dati in formato JSON.</p><button class="btn" onclick="backup()">Scarica backup JSON</button></div>
+ <div class="card"><h2>Ripristina backup</h2><p class="muted">Seleziona un file JSON creato da MyBudget.</p><input type="file" id="restorefile" accept=".json,application/json"><button class="btn light" onclick="restore()">Ripristina backup</button></div>
+ <div class="card"><h2>Esporta movimenti CSV</h2><button class="btn light" onclick="csv()">Scarica CSV</button></div>
+ <div class="card"><h2>Categorie personalizzate</h2><form id="catform"><label>Tipo<select name="type"><option value="expense">Uscita</option><option value="income">Entrata</option></select></label>${formField("Nome categoria","name")}<button class="btn">Aggiungi categoria</button></form><hr><div class="muted">Entrate: ${data.categories.income.map(esc).join(", ")}</div><div class="muted">Uscite: ${data.categories.expense.map(esc).join(", ")}</div></div>
+ <div class="notice">I dati di MyBudget sono salvati nel browser di ciascun dispositivo. Il backup JSON serve a trasferirli o recuperarli. Non vengono sincronizzati automaticamente tra telefoni.</div>`);
+ document.getElementById("catform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const arr=data.categories[f.get("type")];if(!arr.includes(f.get("name")))arr.push(f.get("name"));save();other()};
 }
-if(confirm('Eliminare questo conto?')){
-data.accounts=data.accounts.filter(a=>a.id!==id);
-save();
+function backup(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="mybudget-backup.json";a.click();URL.revokeObjectURL(url);
 }
-};
-
-function renderAccounts(){
-$('accountsList').innerHTML=data.accounts.map(a=>`
-<div class="item">
-<div class="itemline"><b>${esc(a.name)}</b><b>${money(accountBalance(a.id))}</b></div>
-<button class="chip" onclick="accountDel(${a.id})">Elimina</button>
-</div>`).join('');
-  }
+function restore(){
+ const file=document.getElementById("restorefile").files[0];if(!file)return alert("Seleziona prima un file JSON.");
+ const r=new FileReader();r.onload=()=>{try{const d=normalize(JSON.parse(r.result));if(!confirm("Il ripristino sostituirà i dati presenti su questo dispositivo. Vuoi continuare?"))return;data=d;save();alert("Backup ripristinato.");page("home")}catch(e){alert("File non valido o danneggiato.")}};r.readAsText(file);
+}
+function csv(){
+ const rows=[["Data","Tipo","Descrizione","Categoria","Importo","Conto","Nota"],...data.transactions.map(t=>[t.date,t.type,t.desc,t.category,t.amount,accountName(t.account),t.note])];
+ const content=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\n");
+ const blob=new Blob(["\ufeff"+content],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mybudget-movimenti.csv";a.click();URL.revokeObjectURL(url);
+}
+function removeItem(list,key){
+ if(!confirm("Vuoi eliminare questo elemento?"))return;
+ data[list]=data[list].filter(x=>x.id!==key);save();page(list==="budgets"?"budgets":list==="goals"?"goals":"recurring");
+}
+async function reviews(){
+ const repo="angelotrombetta061112-max/mybudget";
+ set(`<h1>Recensioni</h1><div class="muted">Le opinioni pubbliche aiutano a migliorare MyBudget.</div>
+ <div class="card"><h2>Lascia una recensione</h2><p class="muted">Le recensioni vengono pubblicate tramite GitHub e sono visibili pubblicamente. Non inserire dati personali o informazioni finanziarie.</p>
+ <form id="reviewform">${formField("Titolo","title")}<label>La tua recensione<textarea name="body" required placeholder="Racconta cosa ne pensi di MyBudget..."></textarea></label><button class="btn">Invia recensione</button></form>
+ <div class="muted" style="margin-top:10px">Per inviare, si aprirà GitHub: dovrai accedere e confermare la pubblicazione.</div></div>
+ <div class="card"><h2>Recensioni degli utenti</h2><div id="reviewlist" class="empty">Caricamento recensioni...</div><a href="https://github.com/${repo}/issues" target="_blank" rel="noopener">Vedi tutte le recensioni su GitHub</a></div>`);
+ document.getElementById("reviewform").onsubmit=e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const url="https://github.com/"+repo+"/issues/new?title="+encodeURIComponent("Recensione: "+f.get("title"))+"&body="+encodeURIComponent(f.get("body"));
+  window.open(url,"_blank");
+ };
+ try{
+  const res=await fetch("https://api.github.com/repos/"+repo+"/issues?state=all&per_page=20");
+  if(!res.ok)throw new Error("Non disponibili");
+  const items=await res.json(),list=items.filter(x=>!x.pull_request);
+  document.getElementById("reviewlist").innerHTML=list.length?list.map(x=>`<div class="item"><div><b>${esc(x.title)}</b><div class="item-sub">Da ${esc(x.user.login)} · ${new Date(x.created_at).toLocaleDateString("it-IT")}</div><div class="item-sub">${esc((x.body||"").slice(0,220))}</div></div><a href="${esc(x.html_url)}" target="_blank" rel="noopener">Apri</a></div>`).join(""):'<div class="empty">Non ci sono ancora recensioni. Puoi essere il primo!</div>';
+ }catch(e){const el=document.getElementById("reviewlist");if(el)el.innerHTML='<div class="empty">Non riesco a caricare le recensioni in questo momento. Puoi leggerle su GitHub.</div>'}
+}
+function txLabel(t){return t.category||t.type||"Movimento"}
+page("home");
+</script>
+</body>
+</html>
