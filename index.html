@@ -1,59 +1,656 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102f25"><meta name="description" content="MyBudget 2.0: il tuo centro personale per gestire budget, movimenti e risparmi."><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>MyBudget 2.0</title>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="MyBudget Premium - Gestione personale di budget, movimenti e risparmi.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>MyBudget Premium</title>
+
 <style>
-:root{--g:#102f25;--g2:#1d6045;--mint:#dff1e6;--bg:#f2f5f3;--ink:#17231c;--muted:#718078;--line:#e4ebe6;--white:#fff;--red:#b94343;--gold:#a87519;--shadow:0 8px 26px #102b1d0c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}header{background:linear-gradient(135deg,#102f25,#1c503a);color:white;padding:20px 17px 30px;border-radius:0 0 25px 25px}.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:23px;font-weight:850;letter-spacing:-.5px}.brand span{color:#a7e2bd}.version{font-size:11px;opacity:.8;border:1px solid #ffffff44;padding:5px 9px;border-radius:20px}main{max-width:1100px;margin:-12px auto 35px;padding:0 13px}.hero{background:#fff;border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:13px}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--muted)}.balance{font-size:clamp(29px,7vw,39px);font-weight:850;letter-spacing:-1.4px;margin:6px 0 15px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#f4f8f5;border-radius:13px;padding:12px}.stat span{font-size:12px;color:var(--muted)}.stat b{display:block;font-size:17px;margin-top:4px}.pos{color:#20734d}.neg{color:var(--red)}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}.btn{border:0;border-radius:12px;padding:12px 13px;font:700 14px system-ui;cursor:pointer}.primary{background:var(--g);color:#fff}.secondary{background:#e5efe9;color:var(--g)}.plain{background:#f0f3f1;color:#34483c}.danger{background:#fae9e9;color:#9b3030}.small{padding:7px 9px;font-size:12px}.nav{display:flex;gap:7px;overflow:auto;padding:3px 0 11px;scrollbar-width:none}.nav button{white-space:nowrap;border:0;border-radius:20px;padding:9px 13px;background:#e6ece8;color:#405449;font-weight:700}.nav button.active{background:var(--g);color:white}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1fr;gap:12px}.card{background:#fff;border-radius:17px;padding:16px;box-shadow:var(--shadow);margin:0 0 12px;min-width:0}.card h2{font-size:16px;margin:0 0 13px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted)}.tiny{font-size:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.field.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:700;color:#536258;margin:3px 0}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:var(--ink);margin:5px 0 10px;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #9cc9ae;border-color:transparent}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.chip{border:0;border-radius:18px;padding:7px 11px;background:#eef3ef;color:#42564a;font-size:12px;font-weight:700}.chip.active{background:var(--g);color:#fff}.tx{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.tx:last-child{border:0}.tx-title{font-weight:750}.tx-sub{font-size:11px;color:var(--muted);margin-top:3px}.tx-right{text-align:right;white-space:nowrap;font-weight:800}.mini{display:flex;gap:5px;justify-content:flex-end;margin-top:5px}.mini button{border:0;background:#eef3ef;color:#375344;border-radius:7px;padding:5px 8px;font-size:11px}.empty{text-align:center;padding:22px 6px;color:var(--muted);font-size:13px}.progress{height:9px;background:#e9efeb;border-radius:20px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:#2b8057;border-radius:20px}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.itemline{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{font-size:10px;border-radius:20px;padding:4px 7px;background:#eef3ef;color:#536258}.warn{background:#fff5df;color:#8a621b}.dangerpill{background:#fae9e9;color:#9b3030}canvas{width:100%;height:210px;display:block}.legend{display:flex;gap:15px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.kpi{padding:12px;background:#f5f8f6;border-radius:12px}.kpi b{display:block;font-size:18px;margin-top:5px}.foot{text-align:center;color:var(--muted);font-size:11px;padding:18px}dialog{border:0;border-radius:18px;padding:20px;width:min(93vw,510px);max-height:90vh;overflow:auto;box-shadow:0 15px 60px #0004}dialog::backdrop{background:#06140dcc}dialog h2{margin:0 0 15px;font-size:19px}.modal-actions{display:flex;gap:8px;margin-top:8px}.modal-actions button{flex:1}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173d2d;color:white;padding:11px 16px;border-radius:30px;font-size:13px;box-shadow:0 5px 20px #0003;z-index:10;display:none}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar>*{flex:1}.notice{padding:11px 12px;border-radius:11px;background:#f3f7f4;color:#536258;font-size:12px;line-height:1.5}
-@media(min-width:760px){.grid.two{grid-template-columns:1.1fr .9fr}.grid.equal{grid-template-columns:1fr 1fr}.actions{grid-template-columns:repeat(4,1fr)}.hero{padding:22px}.stats{max-width:600px}.nav{flex-wrap:wrap}.formgrid.three{grid-template-columns:repeat(3,1fr)}}
-</style></head><body>
+:root{--g:#101010;--g2:#292929;--mint:#d9f5e4;--bg:#f4f5f4;--ink:#171717;--muted:#777;--line:#e8e8e8;--white:#fff;--red:#bd4141;--shadow:0 8px 28px #0000000c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#080808,#303030);color:white;padding:20px 17px 30px;border-radius:0 0 25px 25px}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:23px;font-weight:850;display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;background:#d9f5e4;color:#101010;border-radius:13px;display:grid;place-items:center}
+.version{font-size:10px;border:1px solid #ffffff55;padding:6px 10px;border-radius:20px}
+main{max-width:1100px;margin:-12px auto 35px;padding:0 13px}
+.hero,.card{background:white;border-radius:19px;padding:18px;box-shadow:var(--shadow);margin-bottom:13px}
+.hero-top,.head,.itemline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--muted)}
+.balance{font-size:clamp(29px,7vw,40px);font-weight:850;margin:7px 0 15px}
+.stats,.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat,.kpi{background:#f4f6f4;border-radius:13px;padding:12px}
+.stat span,.tiny{font-size:12px;color:var(--muted)}
+.stat b,.kpi b{display:block;font-size:18px;margin-top:5px}
+.pos{color:#238052}.neg{color:var(--red)}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
+.btn{border:0;border-radius:12px;padding:12px;font:700 14px system-ui;cursor:pointer}
+.primary{background:#101010;color:white}
+.secondary{background:#e8f1eb;color:#17251c}
+.plain{background:#eee;color:#222}
+.danger{background:#fae9e9;color:#9b3030}
+.small{padding:7px 10px;font-size:12px}
+.nav{display:flex;gap:7px;overflow:auto;padding:3px 0 11px;scrollbar-width:none}
+.nav button{white-space:nowrap;border:0;border-radius:20px;padding:10px 13px;background:#e6e9e6;color:#405449;font-weight:700}
+.nav button.active{background:#101010;color:white}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.card h2{font-size:16px;margin:0 0 13px}
+.muted{color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:700;color:#536258;margin:3px 0}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;color:var(--ink);margin:5px 0 10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:0;border-radius:18px;padding:7px 11px;background:#eef3ef;color:#42564a;font-size:12px;font-weight:700}
+.chip.active{background:#101010;color:white}
+.tx,.item{padding:12px 0;border-bottom:1px solid var(--line)}
+.tx{display:flex;justify-content:space-between;gap:10px}
+.tx-title{font-weight:750}.tx-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.tx-right{text-align:right;white-space:nowrap;font-weight:800}
+.mini{display:flex;gap:5px;margin-top:5px}
+.mini button{border:0;background:#eee;border-radius:7px;padding:6px 9px;font-size:11px}
+.empty{text-align:center;padding:22px 6px;color:var(--muted);font-size:13px}
+.progress{height:9px;background:#e9efeb;border-radius:20px;overflow:hidden;margin:8px 0}
+.progress span{display:block;height:100%;background:#238052;border-radius:20px}
+.pill{font-size:10px;border-radius:20px;padding:4px 7px;background:#eef3ef}
+canvas{width:100%;height:210px;display:block}
+.notice{padding:11px 12px;border-radius:11px;background:#f3f7f4;color:#536258;font-size:12px;line-height:1.5}
+.foot{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+dialog{border:0;border-radius:18px;padding:20px;width:min(93vw,510px);max-height:90vh;overflow:auto;box-shadow:0 15px 60px #0004}
+dialog::backdrop{background:#06140dcc}
+.modal-actions{display:flex;gap:8px;margin-top:8px}
+.modal-actions button{flex:1}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173d2d;color:white;padding:11px 16px;border-radius:30px;font-size:13px;z-index:10;display:none}
+.review{background:#f7f8f7;padding:13px;border-radius:13px;margin:10px 0}
+.stars{color:#c28b2b;letter-spacing:2px}
+@media(min-width:760px){
+.grid.two{grid-template-columns:1.1fr .9fr}
+.actions{grid-template-columns:repeat(4,1fr)}
+.nav{flex-wrap:wrap}
+}
+</style>
+</head>
+
+<body>
 <header>
 <div class="top">
-<div class="brand" style="display:flex;align-items:center;gap:10px">
-<span style="background:#a7e2bd;color:#102f25;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">M</span>
-<span style="color:white">My<span style="color:#a7e2bd">Budget</span><small style="display:block;font-size:10px;letter-spacing:2px;opacity:.7">PREMIUM FINANCE</small></span>
+<div class="brand">
+<div class="logo">◈</div>
+<div>My<span style="color:#d9f5e4">Budget</span><small style="display:block;font-size:10px;letter-spacing:2px;opacity:.7">PREMIUM FINANCE</small></div>
 </div>
 <div class="version">PREMIUM</div>
 </div>
-</header> 
+</header>
+
 <main>
-<section class="hero"><div class="hero-top"><div><div class="eyebrow">PATRIMONIO DISPONIBILE</div><div class="balance" id="balance">€ 0,00</div></div><div><label for="accountFilter">Conto</label><select id="accountFilter" style="margin:4px 0;width:auto;max-width:145px"><option value="all">Tutti i conti</option></select></div></div><div class="stats"><div class="stat"><span>Entrate del mese</span><b class="pos" id="income">€ 0,00</b></div><div class="stat"><span>Uscite del mese</span><b class="neg" id="expense">€ 0,00</b></div></div></section>
-<div class="actions"><button class="btn primary" id="addIncome">＋ Entrata</button><button class="btn secondary" id="addExpense">－ Uscita</button><button class="btn plain" id="quickTransfer">⇄ Trasferimento</button><button class="btn plain" id="quickBudget">◷ Nuovo budget</button></div>
-<nav class="nav"><button class="active" data-panel="home">Panoramica</button><button data-panel="transactions">Movimenti</button><button data-panel="budgets">Budget</button><button data-panel="goals">Risparmi</button><button data-panel="recurring">Ricorrenti</button><button data-panel="accounts">Conti</button><button data-panel="reports">Statistiche</button><button data-panel="settings">Altro</button></nav>
-<section id="home" class="panel active"><div class="grid two"><div><section class="card"><div class="head"><h2>Ultimi movimenti</h2><button class="chip" data-goto="transactions">Vedi tutti</button></div><div id="recent"></div></section><section class="card"><h2>Andamento ultimi 6 mesi</h2><canvas id="homeChart" width="720" height="230"></canvas><div class="legend"><span><i class="dot" style="background:#2b8057"></i>Entrate</span><span><i class="dot" style="background:#c66a6a"></i>Uscite</span></div></section></div><div><section class="card"><h2>Riepilogo del mese</h2><div class="kpis"><div class="kpi"><span class="tiny muted">Differenza</span><b id="netMonth">€ 0,00</b></div><div class="kpi"><span class="tiny muted">Movimenti</span><b id="monthCount">0</b></div></div><p class="notice" id="monthTip" style="margin:12px 0 0">Aggiungi i tuoi movimenti per iniziare.</p></section><section class="card"><div class="head"><h2>Budget da tenere d'occhio</h2><button class="chip" data-goto="budgets">Gestisci</button></div><div id="homeBudgets"></div></section><section class="card"><div class="head"><h2>Obiettivi</h2><button class="chip" data-goto="goals">Apri</button></div><div id="homeGoals"></div></section></div></div></section>
-<section id="transactions" class="panel"><section class="card"><div class="head"><h2>Tutti i movimenti</h2><span class="muted tiny" id="txCount"></span></div><div class="formgrid"><div class="field"><label>Cerca</label><input id="searchTx" placeholder="Descrizione o categoria"></div><div class="field"><label>Mese</label><input id="monthFilter" type="month"></div></div><div class="tabs"><button class="chip active" data-filter="all">Tutti</button><button class="chip" data-filter="income">Entrate</button><button class="chip" data-filter="expense">Uscite</button><button class="chip" data-filter="transfer">Trasferimenti</button></div><div id="transactionsList"></div></section></section>
-<section id="budgets" class="panel"><div class="grid two"><section class="card"><div class="head"><h2>Budget mensili</h2><button class="btn primary small" id="addBudget">＋ Crea</button></div><label>Mese di riferimento</label><input id="budgetMonth" type="month"><div id="budgetList"></div></section><section class="card"><h2>Come funzionano i budget</h2><p class="notice">Imposta un limite mensile per una categoria di spesa. MyBudget calcola automaticamente quanto hai già speso e quanto ti resta. I budget non spostano denaro e non sono collegati alla banca.</p><div id="budgetSummary"></div></section></div></section>
-<section id="goals" class="panel"><div class="grid two"><section class="card"><div class="head"><h2>I miei obiettivi</h2><button class="btn primary small" id="addGoal">＋ Crea obiettivo</button></div><div id="goalsList"></div></section><section class="card"><h2>Salvadanaio</h2><div class="kpi"><span class="tiny muted">Totale accantonato negli obiettivi</span><b id="savedTotal">€ 0,00</b></div><p class="notice" style="margin-top:12px">Gli importi degli obiettivi sono un tracciamento dei risparmi: non vengono trasferiti automaticamente tra conti.</p></section></div></section>
-<section id="recurring" class="panel"><div class="grid two"><section class="card"><div class="head"><h2>Movimenti ricorrenti</h2><button class="btn primary small" id="addRecurring">＋ Aggiungi</button></div><div id="recurringList"></div></section><section class="card"><h2>Promemoria</h2><p class="notice">Crea promemoria per entrate o spese ripetute, come paghetta, abbonamenti o bollette. MyBudget non esegue pagamenti automatici: puoi generare il movimento quando arriva la data.</p><div id="dueRecurring"></div></section></div></section>
-<section id="accounts" class="panel"><div class="grid two"><section class="card"><div class="head"><h2>I miei conti e portafogli</h2><button class="btn primary small" id="addAccount">＋ Aggiungi</button></div><div id="accountsList"></div></section><section class="card"><h2>Trasferisci denaro</h2><p class="notice">Sposta un importo tra due tuoi conti senza conteggiarlo come entrata o uscita.</p><button class="btn secondary" id="transferFromAccounts" style="width:100%;margin-top:10px">Nuovo trasferimento</button></section></div></section>
-<section id="reports" class="panel"><section class="card"><div class="head"><h2>Statistiche e analisi</h2><input id="reportMonth" type="month" style="max-width:160px"></div><div class="kpis"><div class="kpi"><span class="tiny muted">Entrate</span><b class="pos" id="reportIncome">€ 0,00</b></div><div class="kpi"><span class="tiny muted">Uscite</span><b class="neg" id="reportExpense">€ 0,00</b></div><div class="kpi"><span class="tiny muted">Risultato</span><b id="reportNet">€ 0,00</b></div><div class="kpi"><span class="tiny muted">Risparmio %</span><b id="savingRate">0%</b></div></div></section><div class="grid two"><section class="card"><h2>Entrate e uscite · 6 mesi</h2><canvas id="reportChart" width="720" height="230"></canvas></section><section class="card"><h2>Spese per categoria</h2><div id="categoryReport"></div></section></div></section>
-<section id="settings" class="panel"><div class="grid two"><section class="card"><h2>Categorie personalizzate</h2><div id="categoriesList"></div><button class="btn secondary" id="addCategory" style="width:100%;margin-top:10px">＋ Aggiungi categoria</button></section><section class="card"><h2>Backup e sicurezza dei dati</h2><button class="btn secondary" id="exportCsv" style="width:100%;margin-bottom:8px">Esporta movimenti CSV</button><button class="btn secondary" id="backup" style="width:100%;margin-bottom:8px">Scarica backup completo</button><label class="btn secondary" style="display:block;text-align:center;cursor:pointer">Ripristina backup JSON<input id="restore" type="file" accept="application/json" hidden></label><p class="notice">I dati restano sul dispositivo e non vengono inviati a un server. Conserva una copia del backup, soprattutto prima di cambiare telefono o browser.</p><button class="btn danger" id="resetData" style="width:100%;margin-top:10px">Azzera tutti i dati</button></section></div><section class="card"><h2>Informazioni su MyBudget</h2><p class="muted tiny">MyBudget 2.0 · Applicazione web installabile (PWA) · Funziona offline dopo il primo caricamento. Non è collegata a banche o carte e non effettua pagamenti.</p></section></section>
-<div class="foot">MyBudget 2.0 · I tuoi dati, sotto il tuo controllo</div></main><div class="toast" id="toast"></div>
-<dialog id="txDialog"><form id="txForm"><h2 id="txHeading">Nuovo movimento</h2><input type="hidden" id="txId"><input type="hidden" id="txType"><div class="formgrid"><div class="field full"><label>Descrizione</label><input id="txDesc" required maxlength="70" placeholder="Es. Spesa supermercato"></div><div class="field"><label>Importo (€)</label><input id="txAmount" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Data</label><input id="txDate" type="date" required></div><div class="field"><label>Categoria</label><select id="txCategory"></select></div><div class="field"><label>Conto</label><select id="txAccount"></select></div><div class="field full"><label>Note (facoltative)</label><input id="txNote" maxlength="160" placeholder="Aggiungi un dettaglio"></div></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelTx">Annulla</button><button class="btn primary">Salva movimento</button></div></form></dialog>
-<dialog id="goalDialog"><form id="goalForm"><h2>Obiettivo di risparmio</h2><label>Nome</label><input id="goalName" required maxlength="50" placeholder="Es. Nuova bicicletta"><div class="formgrid"><div><label>Traguardo (€)</label><input id="goalTarget" type="number" min="0.01" step="0.01" required></div><div><label>Già risparmiato (€)</label><input id="goalSaved" type="number" min="0" step="0.01" value="0" required></div></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelGoal">Annulla</button><button class="btn primary">Crea</button></div></form></dialog>
-<dialog id="budgetDialog"><form id="budgetForm"><h2>Budget mensile</h2><label>Categoria di spesa</label><select id="budgetCategory"></select><div class="formgrid"><div><label>Limite (€)</label><input id="budgetLimit" type="number" min="0.01" step="0.01" required></div><div><label>Mese</label><input id="budgetDate" type="month" required></div></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelBudget">Annulla</button><button class="btn primary">Salva budget</button></div></form></dialog>
-<dialog id="accountDialog"><form id="accountForm"><h2>Nuovo conto</h2><label>Nome</label><input id="accountName" required maxlength="35" placeholder="Es. Contanti"><label>Saldo iniziale (€)</label><input id="accountOpening" type="number" step="0.01" value="0" required><div class="modal-actions"><button type="button" class="btn secondary" id="cancelAccount">Annulla</button><button class="btn primary">Crea conto</button></div></form></dialog>
-<dialog id="recurringDialog"><form id="recurringForm"><h2>Nuovo promemoria ricorrente</h2><label>Descrizione</label><input id="recDesc" required maxlength="70"><div class="formgrid"><div><label>Tipo</label><select id="recType"><option value="expense">Uscita</option><option value="income">Entrata</option></select></div><div><label>Importo (€)</label><input id="recAmount" type="number" min="0.01" step="0.01" required></div><div><label>Categoria</label><select id="recCategory"></select></div><div><label>Conto</label><select id="recAccount"></select></div><div><label>Frequenza</label><select id="recFrequency"><option value="weekly">Ogni settimana</option><option value="monthly" selected>Ogni mese</option><option value="yearly">Ogni anno</option></select></div><div><label>Prossima data</label><input id="recNext" type="date" required></div></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelRecurring">Annulla</button><button class="btn primary">Crea promemoria</button></div></form></dialog>
-<dialog id="transferDialog"><form id="transferForm"><h2>Trasferimento tra conti</h2><label>Importo (€)</label><input id="transferAmount" type="number" min="0.01" step="0.01" required><div class="formgrid"><div><label>Da</label><select id="transferFrom"></select></div><div><label>A</label><select id="transferTo"></select></div><div class="field full"><label>Data</label><input id="transferDate" type="date" required></div></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelTransfer">Annulla</button><button class="btn primary">Registra</button></div></form></dialog>
+<section class="hero">
+<div class="hero-top">
+<div>
+<div class="eyebrow">PATRIMONIO DISPONIBILE</div>
+<div class="balance" id="balance">€ 0,00</div>
+</div>
+<div>
+<label>Conto</label>
+<select id="accountFilter"><option value="all">Tutti i conti</option></select>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><span>Entrate del mese</span><b class="pos" id="income">€ 0,00</b></div>
+<div class="stat"><span>Uscite del mese</span><b class="neg" id="expense">€ 0,00</b></div>
+</div>
+</section>
+
+<div class="actions">
+<button class="btn primary" id="addIncome">＋ Entrata</button>
+<button class="btn secondary" id="addExpense">－ Uscita</button>
+<button class="btn plain" id="quickTransfer">⇄ Trasferimento</button>
+<button class="btn plain" id="quickBudget">◷ Nuovo budget</button>
+</div>
+
+<nav class="nav">
+<button class="active" data-panel="home">Panoramica</button>
+<button data-panel="transactions">Movimenti</button>
+<button data-panel="budgets">Budget</button>
+<button data-panel="goals">Risparmi</button>
+<button data-panel="recurring">Ricorrenti</button>
+<button data-panel="accounts">Conti</button>
+<button data-panel="reports">Statistiche</button>
+<button data-panel="reviews">Recensioni</button>
+<button data-panel="settings">Altro</button>
+</nav>
+
+<section id="home" class="panel active">
+<div class="grid two">
+<div>
+<section class="card">
+<h2>Ultimi movimenti</h2>
+<div id="recent"></div>
+</section>
+<section class="card">
+<h2>Andamento ultimi 6 mesi</h2>
+<canvas id="homeChart" width="720" height="230"></canvas>
+</section>
+</div>
+<div>
+<section class="card">
+<h2>Riepilogo del mese</h2>
+<div class="kpis">
+<div class="kpi"><span class="tiny">Differenza</span><b id="netMonth">€ 0,00</b></div>
+<div class="kpi"><span class="tiny">Movimenti</span><b id="monthCount">0</b></div>
+</div>
+<p class="notice" id="monthTip">Aggiungi i tuoi movimenti per iniziare.</p>
+</section>
+<section class="card"><h2>Budget da tenere d'occhio</h2><div id="homeBudgets"></div></section>
+<section class="card"><h2>Obiettivi</h2><div id="homeGoals"></div></section>
+</div>
+</div>
+</section>
+
+<section id="transactions" class="panel">
+<section class="card">
+<h2>Tutti i movimenti</h2>
+<div class="formgrid">
+<div><label>Cerca</label><input id="searchTx" placeholder="Descrizione o categoria"></div>
+<div><label>Mese</label><input id="monthFilter" type="month"></div>
+</div>
+<div class="tabs">
+<button class="chip active" data-filter="all">Tutti</button>
+<button class="chip" data-filter="income">Entrate</button>
+<button class="chip" data-filter="expense">Uscite</button>
+<button class="chip" data-filter="transfer">Trasferimenti</button>
+</div>
+<div id="transactionsList"></div>
+</section>
+</section>
+
+<section id="budgets" class="panel">
+<div class="grid two">
+<section class="card">
+<div class="head"><h2>Budget mensili</h2><button class="btn primary small" id="addBudget">＋ Crea</button></div>
+<label>Mese</label><input id="budgetMonth" type="month">
+<div id="budgetList"></div>
+</section>
+<section class="card"><h2>Riepilogo budget</h2><div id="budgetSummary"></div></section>
+</div>
+</section>
+
+<section id="goals" class="panel">
+<div class="grid two">
+<section class="card">
+<div class="head"><h2>I miei obiettivi</h2><button class="btn primary small" id="addGoal">＋ Crea</button></div>
+<div id="goalsList"></div>
+</section>
+<section class="card"><h2>Salvadanaio</h2><div class="kpi"><span class="tiny">Totale risparmiato</span><b id="savedTotal">€ 0,00</b></div></section>
+</div>
+</section>
+
+<section id="recurring" class="panel">
+<div class="grid two">
+<section class="card">
+<div class="head"><h2>Movimenti ricorrenti</h2><button class="btn primary small" id="addRecurring">＋ Aggiungi</button></div>
+<div id="recurringList"></div>
+</section>
+<section class="card"><h2>Promemoria</h2><div id="dueRecurring"></div></section>
+</div>
+</section>
+
+<section id="accounts" class="panel">
+<div class="grid two">
+<section class="card">
+<div class="head"><h2>I miei conti</h2><button class="btn primary small" id="addAccount">＋ Aggiungi</button></div>
+<div id="accountsList"></div>
+</section>
+<section class="card"><h2>Trasferimenti</h2><button class="btn secondary" id="transferFromAccounts">Nuovo trasferimento</button></section>
+</div>
+</section>
+
+<section id="reports" class="panel">
+<section class="card">
+<h2>Statistiche e analisi</h2>
+<input id="reportMonth" type="month">
+<div class="kpis">
+<div class="kpi"><span class="tiny">Entrate</span><b id="reportIncome">€ 0,00</b></div>
+<div class="kpi"><span class="tiny">Uscite</span><b id="reportExpense">€ 0,00</b></div>
+<div class="kpi"><span class="tiny">Risultato</span><b id="reportNet">€ 0,00</b></div>
+<div class="kpi"><span class="tiny">Risparmio %</span><b id="savingRate">0%</b></div>
+</div>
+</section>
+<div class="grid two">
+<section class="card"><h2>Entrate e uscite</h2><canvas id="reportChart" width="720" height="230"></canvas></section>
+<section class="card"><h2>Spese per categoria</h2><div id="categoryReport"></div></section>
+</div>
+</section>
+
+<section id="reviews" class="panel">
+<section class="card">
+<h2>Recensioni MyBudget</h2>
+<p class="notice">Condividi la tua esperienza e lascia una valutazione.</p>
+<label>Il tuo nome</label>
+<input id="reviewName" maxlength="35" placeholder="Nome">
+<label>Valutazione</label>
+<select id="reviewStars">
+<option value="5">★★★★★</option>
+<option value="4">★★★★☆</option>
+<option value="3">★★★☆☆</option>
+<option value="2">★★☆☆☆</option>
+<option value="1">★☆☆☆☆</option>
+</select>
+<label>La tua recensione</label>
+<textarea id="reviewText" maxlength="500" rows="4" placeholder="Scrivi la tua recensione..."></textarea>
+<button class="btn primary" id="sendReview" style="width:100%">Invia recensione</button>
+</section>
+<section class="card">
+<h2>Opinioni degli utenti</h2>
+<div id="reviewsList"></div>
+</section>
+</section>
+
+<section id="settings" class="panel">
+<div class="grid two">
+<section class="card">
+<h2>Categorie personalizzate</h2>
+<div id="categoriesList"></div>
+<button class="btn secondary" id="addCategory">＋ Aggiungi categoria</button>
+</section>
+<section class="card">
+<h2>Backup e sicurezza</h2>
+<button class="btn secondary" id="exportCsv" style="width:100%;margin-bottom:8px">Esporta CSV</button>
+<button class="btn secondary" id="backup" style="width:100%;margin-bottom:8px">Scarica backup completo</button>
+<label class="btn secondary">Ripristina backup JSON<input id="restore" type="file" accept="application/json" hidden></label>
+<p class="notice">I dati rimangono sul dispositivo.</p>
+</section>
+</div>
+</section>
+
+<div class="foot">MyBudget Premium · I tuoi dati, sotto il tuo controllo</div>
+</main>
+
+<dialog id="txDialog">
+<form id="txForm">
+<h2 id="txHeading">Nuovo movimento</h2>
+<input type="hidden" id="txId"><input type="hidden" id="txType">
+<label>Descrizione</label><input id="txDesc" required>
+<div class="formgrid">
+<div><label>Importo (€)</label><input id="txAmount" type="number" min=".01" step=".01" required></div>
+<div><label>Data</label><input id="txDate" type="date" required></div>
+<div><label>Categoria</label><select id="txCategory"></select></div>
+<div><label>Conto</label><select id="txAccount"></select></div>
+</div>
+<label>Note</label><input id="txNote">
+<div class="modal-actions"><button type="button" class="btn secondary" id="cancelTx">Annulla</button><button class="btn primary">Salva</button></div>
+</form>
+</dialog>
+
+<dialog id="goalDialog">
+<form id="goalForm">
+<h2>Obiettivo di risparmio</h2>
+<label>Nome</label><input id="goalName" required>
+<label>Traguardo (€)</label><input id="goalTarget" type="number" min=".01" step=".01" required>
+<label>Già risparmiato (€)</label><input id="goalSaved" type="number" min="0" value="0" required>
+<div class="modal-actions"><button type="button" class="btn secondary" id="cancelGoal">Annulla</button><button class="btn primary">Crea</button></div>
+</form>
+</dialog>
+
+<dialog id="budgetDialog">
+<form id="budgetForm">
+<h2>Budget mensile</h2>
+<label>Categoria</label><select id="budgetCategory"></select>
+<label>Limite (€)</label><input id="budgetLimit" type="number" min=".01" step=".01" required>
+<label>Mese</label><input id="budgetDate" type="month" required>
+<div class="modal-actions"><button type="button" class="btn secondary" id="cancelBudget">Annulla</button><button class="btn primary">Salva</button></div>
+</form>
+</dialog>
+
+<dialog id="accountDialog">
+<form id="accountForm">
+<h2>Nuovo conto</h2>
+<label>Nome</label><input id="accountName" required>
+<label>Saldo iniziale</label><input id="accountOpening" type="number" step=".01" value="0">
+<div class="modal-actions"><button type="button" class="btn secondary" id="cancelAccount">Annulla</button><button class="btn primary">Crea</button></div>
+</form>
+</dialog>
+
+<dialog id="recurringDialog">
+<form id="recurringForm">
+<h2>Nuovo promemoria</h2>
+<label>Descrizione</label><input id="recDesc" required>
+<label>Tipo</label><select id="recType"><option value="expense">Uscita</option><option value="income">Entrata</option></select>
+<label>Importo</label><input id="recAmount" type="number" min=".01" step=".01" required>
+<label>Categoria</label><select id="recCategory"></select>
+<label>Conto</label><select id="recAccount"></select>
+<label>Frequenza</label><select id="recFrequency"><option value="weekly">Settimanale</option><option value="monthly">Mensile</option><option value="yearly">Annuale</option></select>
+<label>Prossima data</label><input id="recNext" type="date" required>
+<div class="modal-actions"><button type="button" class="btn secondary" id="cancelRecurring">Annulla</button><button class="btn primary">Crea</button></div>
+</form>
+</dialog>
+
+<dialog id="transferDialog">
+<form id="transferForm">
+<h2>Trasferimento</h2>
+<label>Importo</label><input id="transferAmount" type="number" min=".01" step=".01" required>
+<label>Da</label><select id="transferFrom"></select>
+<label>A</label><select id="transferTo"></select>
+<label>Data</label><input id="transferDate" type="date" required>
+<div class="modal-actions"><button type="button" class="btn secondary" id="cancelTransfer">Annulla</button><button class="btn primary">Registra</button></div>
+</form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const KEY='mybudget_v2',OLD='mybudget_v1';const defaults={transactions:[],goals:[],categories:{income:['Stipendio','Regali','Extra'],expense:['Casa','Alimentari','Trasporti','Salute','Svago','Bollette','Altro']},accounts:[{id:1,name:'Conto principale',opening:0}],budgets:[],recurring:[]};let data,filter='all',accountFilter='all';const $=id=>document.getElementById(id);const today=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};const currentMonth=()=>today().slice(0,7);const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(n)||0);const clone=x=>JSON.parse(JSON.stringify(x));
-function normalize(d){let x={...clone(defaults),...(d||{})};x.categories={income:[...new Set([...(d?.categories?.income||defaults.categories.income)])],expense:[...new Set([...(d?.categories?.expense||defaults.categories.expense)])]};x.accounts=Array.isArray(d?.accounts)&&d.accounts.length?d.accounts:clone(defaults.accounts);x.budgets=Array.isArray(d?.budgets)?d.budgets:[];x.recurring=Array.isArray(d?.recurring)?d.recurring:[];x.transactions=Array.isArray(d?.transactions)?d.transactions.map(t=>({...t,accountId:t.accountId||x.accounts[0].id,note:t.note||''})):[];x.goals=Array.isArray(d?.goals)?d.goals:[];return x}
-try{let raw=localStorage.getItem(KEY);if(raw)data=normalize(JSON.parse(raw));else{let old=localStorage.getItem(OLD);data=normalize(old?JSON.parse(old):defaults);localStorage.setItem(KEY,JSON.stringify(data))}}catch(e){data=normalize(defaults)}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}function monthTotals(k,acc='all'){let a=data.transactions.filter(t=>t.type!=='transfer'&&t.date?.slice(0,7)===k&&(acc==='all'||String(t.accountId)===String(acc)));return{i:a.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),e:a.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0),count:a.length}}
-function accountBalance(id){let a=data.accounts.find(x=>String(x.id)===String(id));let n=Number(a?.opening)||0;data.transactions.forEach(t=>{if(String(t.accountId)!==String(id))return;if(t.type==='income')n+=t.amount;if(t.type==='expense')n-=t.amount;if(t.type==='transfer'){if(String(t.fromAccount)===String(id))n-=t.amount;if(String(t.toAccount)===String(id))n+=t.amount}});return n}function totalBalance(){return data.accounts.reduce((s,a)=>s+accountBalance(a.id),0)}function txLabel(t){return t.type==='income'?'Entrata':t.type==='expense'?'Uscita':'Trasferimento'}
-function render(){let m=monthTotals(currentMonth(),accountFilter);$('balance').textContent=money(accountFilter==='all'?totalBalance():accountBalance(accountFilter));$('income').textContent=money(m.i);$('expense').textContent=money(m.e);$('accountFilter').innerHTML='<option value="all">Tutti i conti</option>'+data.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');$('accountFilter').value=accountFilter;$('recent').innerHTML=txHTML([...data.transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5),false);$('txCount').textContent=data.transactions.length+' movimenti';let net=m.i-m.e;$('netMonth').textContent=money(net);$('netMonth').className=net>=0?'pos':'neg';$('monthCount').textContent=m.count;$('monthTip').textContent=m.count?net>=0?'Questo mese sei in positivo. Continua a monitorare le uscite.':'Questo mese le uscite superano le entrate registrate.':'Aggiungi i tuoi movimenti per iniziare.';renderBudgets();renderGoals();renderRecurring();renderAccounts();renderCategories();renderTransactions();renderReports();drawChart($('homeChart'));}
-function txHTML(list,actions=true){return list.length?list.map(t=>`<div class="tx"><div style="min-width:0"><div class="tx-title">${esc(t.desc)}</div><div class="tx-sub">${esc(t.category||txLabel(t))} · ${esc(t.date)} · ${esc(data.accounts.find(a=>String(a.id)===String(t.accountId))?.name||'Conto')}</div>${t.note?`<div class="tx-sub">${esc(t.note)}</div>`:''}${actions?`<div class="mini"><button onclick="editTx(${t.id})">Modifica</button><button onclick="deleteTx(${t.id})">Elimina</button></div>`:''}</div><div class="tx-right ${t.type==='income'?'pos':t.type==='expense'?'neg':''}">${t.type==='income'?'+':t.type==='expense'?'−':''} ${money(t.amount)}</div></div>`).join(''):'<div class="empty">Non ci sono movimenti da mostrare.</div>'}
-function renderTransactions(){let q=$('searchTx').value.toLowerCase(),month=$('monthFilter').value;let list=[...data.transactions].filter(t=>(filter==='all'||t.type===filter)&&(!month||t.date.startsWith(month))&&(!q||(t.desc+' '+t.category+' '+(t.note||'')).toLowerCase().includes(q))&&(accountFilter==='all'||String(t.accountId)===String(accountFilter))).sort((a,b)=>b.date.localeCompare(a.date));$('transactionsList').innerHTML=txHTML(list);$('txCount').textContent=list.length+' risultati'}
-function fillSelect(id,items,selected){$(id).innerHTML=items.map(x=>`<option value="${x.value}" ${String(x.value)===String(selected)?'selected':''}>${esc(x.label)}</option>`).join('')}function accountOptions(id,selected){fillSelect(id,data.accounts.map(a=>({value:a.id,label:a.name})),selected??data.accounts[0]?.id)}function categoryOptions(id,type,selected){fillSelect(id,(data.categories[type]||[]).map(c=>({value:c,label:c})),selected)}
-function openTx(type,t){$('txHeading').textContent=t?'Modifica movimento':type==='income'?'Nuova entrata':'Nuova uscita';$('txId').value=t?.id||'';$('txType').value=t?.type||type;$('txDesc').value=t?.desc||'';$('txAmount').value=t?.amount||'';$('txDate').value=t?.date||today();$('txNote').value=t?.note||'';categoryOptions('txCategory',t?.type||type,t?.category);accountOptions('txAccount',t?.accountId);$('txDialog').showModal()}
-$('addIncome').onclick=()=>openTx('income');$('addExpense').onclick=()=>openTx('expense');$('cancelTx').onclick=()=>$('txDialog').close();$('txForm').onsubmit=e=>{e.preventDefault();let id=Number($('txId').value),old=data.transactions.find(t=>t.id===id),obj={id:id||Date.now(),type:$('txType').value,desc:$('txDesc').value.trim(),amount:Number($('txAmount').value),category:$('txCategory').value,date:$('txDate').value,accountId:Number($('txAccount').value),note:$('txNote').value.trim()};if(id)data.transactions=data.transactions.map(t=>t.id===id?obj:t);else data.transactions.push(obj);$('txDialog').close();save();toast('Movimento salvato')};window.editTx=id=>{let t=data.transactions.find(x=>x.id===id);if(t)openTx(t.type,t)};window.deleteTx=id=>{if(confirm('Eliminare questo movimento?')){data.transactions=data.transactions.filter(t=>t.id!==id);save();toast('Movimento eliminato')}};
-document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>go(b.dataset.panel));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));function go(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-panel]').forEach(b=>b.classList.toggle('active',b.dataset.panel===id));if(id==='transactions')renderTransactions()}document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderTransactions()});$('searchTx').oninput=renderTransactions;$('monthFilter').onchange=renderTransactions;$('accountFilter').onchange=()=>{accountFilter=$('accountFilter').value;render()};
-$('addGoal').onclick=()=>$('goalDialog').showModal();$('cancelGoal').onclick=()=>$('goalDialog').close();$('goalForm').onsubmit=e=>{e.preventDefault();data.goals.push({id:Date.now(),name:$('goalName').value.trim(),target:Number($('goalTarget').value),saved:Number($('goalSaved').value)});$('goalDialog').close();$('goalForm').reset();save();toast('Obiettivo creato')};window.goalAdd=id=>{let g=data.goals.find(x=>x.id===id),n=Number(prompt('Quanto vuoi aggiungere? (€)','10'));if(g&&n>0){g.saved+=n;save()}};window.goalEdit=id=>{let g=data.goals.find(x=>x.id===id);if(!g)return;let n=prompt('Nuovo importo già risparmiato (€)',g.saved);if(n!==null&&Number.isFinite(Number(n))&&Number(n)>=0){g.saved=Number(n);save()}};window.goalDel=id=>{if(confirm('Eliminare questo obiettivo?')){data.goals=data.goals.filter(g=>g.id!==id);save()}};
-function renderGoals(){let html=data.goals.map(g=>`<div class="item"><div class="itemline"><b>${esc(g.name)}</b><span class="tiny muted">${money(g.saved)} / ${money(g.target)}</span></div><div class="progress"><span style="width:${Math.min(100,g.saved/g.target*100)}%"></span></div><div class="itemline"><span class="tiny muted">${Math.min(100,Math.round(g.saved/g.target*100))}% completato</span><div class="mini"><button onclick="goalAdd(${g.id})">＋ Aggiungi</button><button onclick="goalEdit(${g.id})">Modifica</button><button onclick="goalDel(${g.id})">Elimina</button></div></div></div>`).join('');$('goalsList').innerHTML=html||'<div class="empty">Non hai ancora creato obiettivi.</div>';$('homeGoals').innerHTML=data.goals.slice(0,3).map(g=>`<div class="item"><div class="itemline"><b>${esc(g.name)}</b><span class="tiny">${Math.round(g.saved/g.target*100)}%</span></div><div class="progress"><span style="width:${Math.min(100,g.saved/g.target*100)}%"></span></div></div>`).join('')||'<div class="empty">Crea il tuo primo obiettivo.</div>';$('savedTotal').textContent=money(data.goals.reduce((s,g)=>s+g.saved,0))}
-$('addBudget').onclick=()=>openBudget();$('quickBudget').onclick=()=>{go('budgets');openBudget()};$('cancelBudget').onclick=()=>$('budgetDialog').close();function openBudget(){categoryOptions('budgetCategory','expense');$('budgetDate').value=$('budgetMonth').value||currentMonth();$('budgetLimit').value='';$('budgetDialog').showModal()}$('budgetForm').onsubmit=e=>{e.preventDefault();let cat=$('budgetCategory').value,month=$('budgetDate').value,limit=Number($('budgetLimit').value),old=data.budgets.find(b=>b.category===cat&&b.month===month);if(old)old.limit=limit;else data.budgets.push({id:Date.now(),category:cat,month,limit});$('budgetDialog').close();save();toast('Budget salvato')};$('budgetMonth').value=currentMonth();$('budgetMonth').onchange=renderBudgets;window.budgetDel=id=>{if(confirm('Eliminare questo budget?')){data.budgets=data.budgets.filter(b=>b.id!==id);save()}};function renderBudgets(){let month=$('budgetMonth').value||currentMonth(),items=data.budgets.filter(b=>b.month===month);let spent=b=>data.transactions.filter(t=>t.type==='expense'&&t.category===b.category&&t.date.startsWith(b.month)).reduce((s,t)=>s+t.amount,0);$('budgetList').innerHTML=items.map(b=>{let s=spent(b),pct=s/b.limit*100;return `<div class="item"><div class="itemline"><b>${esc(b.category)}</b><span class="tiny ${pct>=100?'neg':'muted'}">${money(s)} / ${money(b.limit)}</span></div><div class="progress"><span style="width:${Math.min(100,pct)}%;background:${pct>=100?'#b94343':pct>=80?'#c28b2b':'#2b8057'}"></span></div><div class="itemline"><span class="tiny ${pct>=100?'neg':'muted'}">${pct>=100?'Limite superato':money(Math.max(0,b.limit-s))+' rimanenti'}</span><button class="chip" onclick="budgetDel(${b.id})">Elimina</button></div></div>`}).join('')||'<div class="empty">Nessun budget per questo mese.</div>';$('budgetSummary').innerHTML=items.length?`<div class="kpi"><span class="tiny muted">Limiti totali</span><b>${money(items.reduce((s,b)=>s+b.limit,0))}</b></div><div class="kpi" style="margin-top:8px"><span class="tiny muted">Spesa registrata</span><b>${money(items.reduce((s,b)=>s+spent(b),0))}</b></div>`:'<div class="empty">Crea un budget per una categoria.';$('homeBudgets').innerHTML=data.budgets.filter(b=>b.month===currentMonth()).slice(0,4).map(b=>{let s=spent(b),p=s/b.limit*100;return `<div class="item"><div class="itemline"><b>${esc(b.category)}</b><span class="tiny">${Math.round(p)}%</span></div><div class="progress"><span style="width:${Math.min(100,p)}%;background:${p>=100?'#b94343':'#2b8057'}"></span></div></div>`}).join('')||'<div class="empty">Nessun budget impostato.</div>'}
-$('addAccount').onclick=()=>$('accountDialog').showModal();$('cancelAccount').onclick=()=>$('accountDialog').close();$('accountForm').onsubmit=e=>{e.preventDefault();data.accounts.push({id:Date.now(),name:$('accountName').value.trim(),opening:Number($('accountOpening').value)});$('accountDialog').close();$('accountForm').reset();save();toast('Conto creato')};window.accountDel=id=>{if(data.accounts.length<2){alert('Devi mantenere almeno un conto.');return}if(data.transactions.some(t=>String(t.accountId)===String(id)||String(t.fromAccount)===String(id)||String(t.toAccount)===String(id))){alert('Questo conto è usato da movimenti. Non può essere eliminato.');return}if(confirm('Eliminare questo conto?')){data.accounts=data.accounts.filter(a=>a.id!==id);save()}};function renderAccounts(){$('accountsList').innerHTML=data.accounts.map(a=>`<div class="item"><div class="itemline"><b>${esc(a.name)}</b><b>${money(accountBalance(a.id))}</b></div><div class="itemline"><span class="tiny muted">Saldo iniziale: ${money(a.opening)}</span><button class="chip" onclick="accountDel(${a.id})">Elimina</button></div></div>`).join('')}
-$('quickTransfer').onclick=$('transferFromAccounts').onclick=()=>{accountOptions('transferFrom');accountOptions('transferTo',data.accounts[1]?.id||data.accounts[0]?.id);$('transferDate').value=today();$('transferDialog').showModal()};$('cancelTransfer').onclick=()=>$('transferDialog').close();$('transferForm').onsubmit=e=>{e.preventDefault();let from=Number($('transferFrom').value),to=Number($('transferTo').value),amount=Number($('transferAmount').value);if(from===to){alert('Scegli due conti diversi.');return}if(data.accounts.length<2){alert('Crea prima un secondo conto.');return}data.transactions.push({id:Date.now(),type:'transfer',desc:'Trasferimento',amount,date:$('transferDate').value,category:'Trasferimento',fromAccount:from,toAccount:to,accountId:from});$('transferDialog').close();save();toast('Trasferimento registrato')};
-$('addRecurring').onclick=()=>{categoryOptions('recCategory','expense');accountOptions('recAccount');$('recNext').value=today();$('recurringDialog').showModal()};$('cancelRecurring').onclick=()=>$('recurringDialog').close();$('recType').onchange=()=>categoryOptions('recCategory',$('recType').value);$('recurringForm').onsubmit=e=>{e.preventDefault();data.recurring.push({id:Date.now(),desc:$('recDesc').value.trim(),type:$('recType').value,amount:Number($('recAmount').value),category:$('recCategory').value,accountId:Number($('recAccount').value),frequency:$('recFrequency').value,next:$('recNext').value});$('recurringDialog').close();$('recurringForm').reset();save();toast('Promemoria creato')};window.recDel=id=>{if(confirm('Eliminare il promemoria?')){data.recurring=data.recurring.filter(r=>r.id!==id);save()}};window.recCreate=id=>{let r=data.recurring.find(x=>x.id===id);if(!r)return;data.transactions.push({id:Date.now(),type:r.type,desc:r.desc,amount:r.amount,category:r.category,accountId:r.accountId,date:r.next,note:'Creato da promemoria ricorrente'});let d=new Date(r.next+'T12:00:00');if(r.frequency==='weekly')d.setDate(d.getDate()+7);if(r.frequency==='monthly')d.setMonth(d.getMonth()+1);if(r.frequency==='yearly')d.setFullYear(d.getFullYear()+1);r.next=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);save();toast('Movimento creato e prossima data aggiornata')};function renderRecurring(){$('recurringList').innerHTML=data.recurring.map(r=>`<div class="item"><div class="itemline"><b>${esc(r.desc)}</b><span class="${r.type==='income'?'pos':'neg'}">${money(r.amount)}</span></div><div class="itemline"><span class="tiny muted">${esc(r.category)} · ${r.frequency==='weekly'?'Settimanale':r.frequency==='monthly'?'Mensile':'Annuale'} · Prossimo: ${esc(r.next)}</span><div class="mini"><button onclick="recCreate(${r.id})">Crea movimento</button><button onclick="recDel(${r.id})">Elimina</button></div></div></div>`).join('')||'<div class="empty">Nessun promemoria ricorrente.</div>';$('dueRecurring').innerHTML=data.recurring.filter(r=>r.next<=today()).map(r=>`<div class="item"><b>${esc(r.desc)}</b><div class="tiny muted">Da registrare: ${esc(r.next)}</div></div>`).join('')||'<div class="empty">Nessun promemoria in scadenza oggi.</div>'}
-$('addCategory').onclick=()=>{let type=prompt('Categoria per entrate o uscite? Scrivi entrate oppure uscite.','uscite');if(!type)return;type=type.toLowerCase().startsWith('en')?'income':'expense';let name=prompt('Nome della categoria:');if(name?.trim()&&!data.categories[type].includes(name.trim())){data.categories[type].push(name.trim());save()}};window.catDel=(type,name)=>{if(confirm('Eliminare la categoria? I movimenti già registrati resteranno invariati.')){data.categories[type]=data.categories[type].filter(x=>x!==name);save()}};function renderCategories(){$('categoriesList').innerHTML=['income','expense'].map(type=>`<div class="item"><b>${type==='income'?'Entrate':'Uscite'}</b><div class="tiny muted" style="margin-top:7px">${data.categories[type].map(c=>`<span class="pill" style="display:inline-block;margin:2px">${esc(c)} <button style="border:0;background:none;color:#a33" onclick="catDel('${type}','${esc(c).replace(/'/g,'&#39;')}')">×</button></span>`).join('')}</div></div>`).join('')}
-$('reportMonth').value=currentMonth();$('reportMonth').onchange=renderReports;function renderReports(){let k=$('reportMonth').value||currentMonth(),m=monthTotals(k),net=m.i-m.e;$('reportIncome').textContent=money(m.i);$('reportExpense').textContent=money(m.e);$('reportNet').textContent=money(net);$('reportNet').className=net>=0?'pos':'neg';$('savingRate').textContent=(m.i?Math.round(net/m.i*100):0)+'%';let cats={};data.transactions.filter(t=>t.type==='expense'&&t.date.startsWith(k)).forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);let entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]);$('categoryReport').innerHTML=entries.map(([c,v])=>`<div class="item"><div class="itemline"><b>${esc(c)}</b><b>${money(v)}</b></div><div class="progress"><span style="width:${Math.min(100,v/(entries[0]?.[1]||1)*100)}%"></span></div></div>`).join('')||'<div class="empty">Nessuna spesa registrata in questo mese.</div>';drawChart($('reportChart'))}
-function drawChart(canvas){let ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);let months=[];for(let i=5;i>=0;i--){let d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);let k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');months.push({label:d.toLocaleDateString('it-IT',{month:'short'}),...monthTotals(k)})}let max=Math.max(1,...months.flatMap(m=>[m.i,m.e]))*1.15;ctx.font='12px system-ui';months.forEach((m,i)=>{let x=35+i*(w-75)/6,bw=Math.min(30,(w-100)/18),hi=m.i/max*(h-75),he=m.e/max*(h-75);ctx.fillStyle='#2b8057';ctx.fillRect(x,h-30-hi,bw,hi);ctx.fillStyle='#c66a6a';ctx.fillRect(x+bw+5,h-30-he,bw,he);ctx.fillStyle='#65736b';ctx.textAlign='center';ctx.fillText(m.label,x+bw+3,h-9)})}
-function download(content,name,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}$('exportCsv').onclick=()=>{let rows=[['Data','Tipo','Descrizione','Categoria','Importo EUR','Conto','Note'],...data.transactions.map(t=>[t.date,txLabel(t),t.desc,t.category,t.amount.toFixed(2).replace('.',','),data.accounts.find(a=>a.id===t.accountId)?.name||'',t.note||''])];download('\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),'mybudget-movimenti.csv','text/csv;charset=utf-8')};$('backup').onclick=()=>download(JSON.stringify(data,null,2),'mybudget-backup.json','application/json');$('restore').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.transactions)||!Array.isArray(d.goals)||!d.categories)throw Error();if(confirm('Il ripristino sostituirà i dati attuali. Continuare?')){data=normalize(d);save();toast('Backup ripristinato')}}catch(err){alert('File di backup non valido.')}e.target.value=''};$('resetData').onclick=()=>{if(confirm('ATTENZIONE: vuoi davvero cancellare tutti i dati di MyBudget su questo dispositivo? Scarica prima un backup se vuoi conservarli.')){data=normalize(defaults);save();toast('Dati azzerati')}};
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});render();
-</script></body></html>
+const KEY='mybudget_v2',OLD='mybudget_v1';
+const defaults={transactions:[],goals:[],categories:{income:['Stipendio','Regali','Extra'],expense:['Casa','Alimentari','Trasporti','Salute','Svago','Bollette','Altro']},accounts:[{id:1,name:'Conto principale',opening:0}],budgets:[],recurring:[]};
+let data,filter='all',accountFilter='all';
+const $=id=>document.getElementById(id);
+const today=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const currentMonth=()=>today().slice(0,7);
+const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const clone=x=>JSON.parse(JSON.stringify(x));
+
+function normalize(d){
+let x={...clone(defaults),...(d||{})};
+x.categories={income:[...new Set([...(d?.categories?.income||defaults.categories.income)])],expense:[...new Set([...(d?.categories?.expense||defaults.categories.expense)])]};
+x.accounts=Array.isArray(d?.accounts)&&d.accounts.length?d.accounts:clone(defaults.accounts);
+x.budgets=Array.isArray(d?.budgets)?d.budgets:[];
+x.recurring=Array.isArray(d?.recurring)?d.recurring:[];
+x.transactions=Array.isArray(d?.transactions)?d.transactions.map(t=>({...t,accountId:t.accountId||x.accounts[0].id,note:t.note||''})):[];
+x.goals=Array.isArray(d?.goals)?d.goals:[];
+return x;
+}
+
+try{
+let raw=localStorage.getItem(KEY);
+if(raw)data=normalize(JSON.parse(raw));
+else{
+let old=localStorage.getItem(OLD);
+data=normalize(old?JSON.parse(old):defaults);
+localStorage.setItem(KEY,JSON.stringify(data));
+}
+}catch(e){data=normalize(defaults)}
+
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
+function monthTotals(k,acc='all'){
+let a=data.transactions.filter(t=>t.type!=='transfer'&&t.date?.slice(0,7)===k&&(acc==='all'||String(t.accountId)===String(acc)));
+return{i:a.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),e:a.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0),count:a.length};
+}
+function accountBalance(id){
+let a=data.accounts.find(x=>String(x.id)===String(id)),n=Number(a?.opening)||0;
+data.transactions.forEach(t=>{
+if(t.type==='transfer'){
+if(String(t.fromAccount)===String(id))n-=t.amount;
+if(String(t.toAccount)===String(id))n+=t.amount;
+}else if(String(t.accountId)===String(id)){
+if(t.type==='income')n+=t.amount;
+if(t.type==='expense')n-=t.amount;
+}
+});
+return n;
+}
+function totalBalance(){return data.accounts.reduce((s,a)=>s+accountBalance(a.id),0)}
+function txLabel(t){return t.type==='income'?'Entrata':t.type==='expense'?'Uscita':'Trasferimento'}
+
+function render(){
+let m=monthTotals(currentMonth(),accountFilter);
+$('balance').textContent=money(accountFilter==='all'?totalBalance():accountBalance(accountFilter));
+$('income').textContent=money(m.i);
+$('expense').textContent=money(m.e);
+$('accountFilter').innerHTML='<option value="all">Tutti i conti</option>'+data.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
+$('accountFilter').value=accountFilter;
+$('recent').innerHTML=txHTML([...data.transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5),false);
+let net=m.i-m.e;
+$('netMonth').textContent=money(net);
+$('netMonth').className=net>=0?'pos':'neg';
+$('monthCount').textContent=m.count;
+$('monthTip').textContent=m.count?(net>=0?'Questo mese sei in positivo.':'Questo mese le uscite superano le entrate.'):'Aggiungi i tuoi movimenti per iniziare.';
+renderBudgets();renderGoals();renderRecurring();renderAccounts();renderCategories();renderTransactions();renderReports();drawChart($('homeChart'));
+}
+
+function txHTML(list,actions=true){
+return list.length?list.map(t=>`<div class="tx"><div style="min-width:0"><div class="tx-title">${esc(t.desc)}</div><div class="tx-sub">${esc(t.category||txLabel(t))} · ${esc(t.date)}</div>${t.note?`<div class="tx-sub">${esc(t.note)}</div>`:''}${actions?`<div class="mini"><button onclick="editTx(${t.id})">Modifica</button><button onclick="deleteTx(${t.id})">Elimina</button></div>`:''}</div><div class="tx-right ${t.type==='income'?'pos':t.type==='expense'?'neg':''}">${t.type==='income'?'+':t.type==='expense'?'−':''} ${money(t.amount)}</div></div>`).join(''):'<div class="empty">Nessun movimento.</div>';
+}
+function fillSelect(id,items,selected){
+$(id).innerHTML=items.map(x=>`<option value="${esc(x.value)}" ${String(x.value)===String(selected)?'selected':''}>${esc(x.label)}</option>`).join('');
+}
+function accountOptions(id,selected){
+fillSelect(id,data.accounts.map(a=>({value:a.id,label:a.name})),selected??data.accounts[0]?.id)
+}
+function categoryOptions(id,type,selected){
+fillSelect(id,(data.categories[type]||[]).map(c=>({value:c,label:c})),selected)
+}
+
+function openTx(type,t){
+$('txHeading').textContent=t?'Modifica movimento':type==='income'?'Nuova entrata':'Nuova uscita';
+$('txId').value=t?.id||'';
+$('txType').value=t?.type||type;
+$('txDesc').value=t?.desc||'';
+$('txAmount').value=t?.amount||'';
+$('txDate').value=t?.date||today();
+$('txNote').value=t?.note||'';
+categoryOptions('txCategory',t?.type||type,t?.category);
+accountOptions('txAccount',t?.accountId);
+$('txDialog').showModal();
+}
+
+$('addIncome').onclick=()=>openTx('income');
+$('addExpense').onclick=()=>openTx('expense');
+$('cancelTx').onclick=()=>$('txDialog').close();
+
+$('txForm').onsubmit=e=>{
+e.preventDefault();
+let id=Number($('txId').value);
+let obj={
+id:id||Date.now(),
+type:$('txType').value,
+desc:$('txDesc').value.trim(),
+amount:Number($('txAmount').value),
+category:$('txCategory').value,
+date:$('txDate').value,
+accountId:Number($('txAccount').value),
+note:$('txNote').value.trim()
+};
+if(id)data.transactions=data.transactions.map(t=>t.id===id?obj:t);
+else data.transactions.push(obj);
+$('txDialog').close();
+save();
+toast('Movimento salvato');
+};
+
+window.editTx=id=>{
+let t=data.transactions.find(x=>x.id===id);
+if(t)openTx(t.type,t);
+};
+
+window.deleteTx=id=>{
+if(confirm('Eliminare questo movimento?')){
+data.transactions=data.transactions.filter(t=>t.id!==id);
+save();
+}
+};
+
+document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>go(b.dataset.panel));
+
+function go(id){
+document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
+document.querySelectorAll('[data-panel]').forEach(b=>b.classList.toggle('active',b.dataset.panel===id));
+if(id==='transactions')renderTransactions();
+}
+
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+filter=b.dataset.filter;
+document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));
+renderTransactions();
+});
+
+$('searchTx').oninput=renderTransactions;
+$('monthFilter').onchange=renderTransactions;
+$('accountFilter').onchange=()=>{
+accountFilter=$('accountFilter').value;
+render();
+};
+
+function renderTransactions(){
+let q=$('searchTx').value.toLowerCase();
+let month=$('monthFilter').value;
+
+let list=[...data.transactions].filter(t=>
+(filter==='all'||t.type===filter)&&
+(!month||t.date.startsWith(month))&&
+(!q||(t.desc+' '+t.category+' '+(t.note||'')).toLowerCase().includes(q))&&
+(accountFilter==='all'||String(t.accountId)===String(accountFilter))
+).sort((a,b)=>b.date.localeCompare(a.date));
+
+$('transactionsList').innerHTML=txHTML(list);
+}
+
+$('addGoal').onclick=()=>$('goalDialog').showModal();
+$('cancelGoal').onclick=()=>$('goalDialog').close();
+
+$('goalForm').onsubmit=e=>{
+e.preventDefault();
+data.goals.push({
+id:Date.now(),
+name:$('goalName').value.trim(),
+target:Number($('goalTarget').value),
+saved:Number($('goalSaved').value)
+});
+$('goalDialog').close();
+$('goalForm').reset();
+save();
+};
+
+window.goalAdd=id=>{
+let g=data.goals.find(x=>x.id===id);
+let n=Number(prompt('Quanto vuoi aggiungere? (€)','10'));
+if(g&&n>0){
+g.saved+=n;
+save();
+}
+};
+
+window.goalDel=id=>{
+if(confirm('Eliminare obiettivo?')){
+data.goals=data.goals.filter(g=>g.id!==id);
+save();
+}
+};
+
+function renderGoals(){
+$('goalsList').innerHTML=data.goals.map(g=>`
+<div class="item">
+<div class="itemline"><b>${esc(g.name)}</b><span>${money(g.saved)} / ${money(g.target)}</span></div>
+<div class="progress"><span style="width:${Math.min(100,g.saved/g.target*100)}%"></span></div>
+<button class="chip" onclick="goalAdd(${g.id})">＋ Aggiungi</button>
+<button class="chip" onclick="goalDel(${g.id})">Elimina</button>
+</div>`).join('')||'<div class="empty">Nessun obiettivo.</div>';
+
+$('homeGoals').innerHTML=data.goals.slice(0,3).map(g=>`
+<div class="item"><b>${esc(g.name)}</b>
+<div class="progress"><span style="width:${Math.min(100,g.saved/g.target*100)}%"></span></div>
+</div>`).join('');
+
+$('savedTotal').textContent=money(data.goals.reduce((s,g)=>s+g.saved,0));
+}
+
+$('addBudget').onclick=openBudget;
+$('quickBudget').onclick=()=>{
+go('budgets');
+openBudget();
+};
+$('cancelBudget').onclick=()=>$('budgetDialog').close();
+
+function openBudget(){
+categoryOptions('budgetCategory','expense');
+$('budgetDate').value=$('budgetMonth').value||currentMonth();
+$('budgetDialog').showModal();
+}
+
+$('budgetForm').onsubmit=e=>{
+e.preventDefault();
+let cat=$('budgetCategory').value;
+let month=$('budgetDate').value;
+let limit=Number($('budgetLimit').value);
+let old=data.budgets.find(b=>b.category===cat&&b.month===month);
+if(old)old.limit=limit;
+else data.budgets.push({id:Date.now(),category:cat,month,limit});
+$('budgetDialog').close();
+save();
+};
+
+$('budgetMonth').value=currentMonth();
+$('budgetMonth').onchange=renderBudgets;
+
+window.budgetDel=id=>{
+data.budgets=data.budgets.filter(b=>b.id!==id);
+save();
+};
+
+function renderBudgets(){
+let month=$('budgetMonth').value||currentMonth();
+let items=data.budgets.filter(b=>b.month===month);
+
+let spent=b=>data.transactions
+.filter(t=>t.type==='expense'&&t.category===b.category&&t.date.startsWith(b.month))
+.reduce((s,t)=>s+t.amount,0);
+
+$('budgetList').innerHTML=items.map(b=>{
+let s=spent(b);
+let pct=s/b.limit*100;
+return `<div class="item">
+<b>${esc(b.category)}</b>
+<span class="tiny">${money(s)} / ${money(b.limit)}</span>
+<div class="progress"><span style="width:${Math.min(100,pct)}%"></span></div>
+<button class="chip" onclick="budgetDel(${b.id})">Elimina</button>
+</div>`;
+}).join('')||'<div class="empty">Nessun budget.</div>';
+
+$('budgetSummary').textContent=items.length?
+`Limiti totali: ${money(items.reduce((s,b)=>s+b.limit,0))}`:
+'Crea un budget.';
+
+$('homeBudgets').innerHTML=data.budgets
+.filter(b=>b.month===currentMonth()).slice(0,4)
+.map(b=>`<div class="item"><b>${esc(b.category)}</b></div>`)
+.join('')||'<div class="empty">Nessun budget.</div>';
+}
+
+$('addAccount').onclick=()=>$('accountDialog').showModal();
+$('cancelAccount').onclick=()=>$('accountDialog').close();
+
+$('accountForm').onsubmit=e=>{
+e.preventDefault();
+data.accounts.push({
+id:Date.now(),
+name:$('accountName').value.trim(),
+opening:Number($('accountOpening').value)
+});
+$('accountDialog').close();
+$('accountForm').reset();
+save();
+};
+
+window.accountDel=id=>{
+if(data.accounts.length<2){
+alert('Devi mantenere almeno un conto.');
+return;
+}
+if(confirm('Eliminare questo conto?')){
+data.accounts=data.accounts.filter(a=>a.id!==id);
+save();
+}
+};
+
+function renderAccounts(){
+$('accountsList').innerHTML=data.accounts.map(a=>`
+<div class="item">
+<div class="itemline"><b>${esc(a.name)}</b><b>${money(accountBalance(a.id))}</b></div>
+<button class="chip" onclick="accountDel(${a.id})">Elimina</button>
+</div>`).join('');
+  }
