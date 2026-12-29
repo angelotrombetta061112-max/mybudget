@@ -265,7 +265,7 @@ function stats(){
  set(`<h1>Statistiche</h1><div class="muted">Riepilogo dei tuoi movimenti.</div>
  <div class="grid"><div class="card"><div class="metric-label">Entrate mese</div><div class="metric green">${money(t.income)}</div></div><div class="card"><div class="metric-label">Uscite mese</div><div class="metric red">${money(t.expense)}</div></div></div>
  <div class="card"><h2>Spese per categoria · ${month()}</h2>${Object.keys(by).length?
-                                                    h?Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="padding:8px 0"><div class="item"><span>${esc(k)}</span><b>${money(v)}</b></div><div class="bar"><span style="width:${v/max*100}%"></span></div></div>`).join(""):'<div class="empty">Non ci sono ancora spese registrate questo mese.</div>'}</div>
+                                                    Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="padding:8px 0"><div class="item"><span>${esc(k)}</span><b>${money(v)}</b></div><div class="bar"><span style="width:${v/max*100}%"></span></div></div>`).join(""):'<div class="empty">Non ci sono ancora spese registrate questo mese.</div>'}</div>
  <div class="card"><h2>Ultimi 6 mesi</h2>${Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);const m=d.toISOString().slice(0,7);const z=totals(data.transactions.filter(x=>(x.date||"").slice(0,7)===m));return `<div class="item"><span>${m}</span><span class="green">+${money(z.income)}</span><span class="red">-${money(z.expense)}</span></div>`}).join("")}</div>`);
 }
 function other(){
