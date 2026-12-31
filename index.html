@@ -31,6 +31,7 @@ label{color:#bbb;font-size:13px}
 </head>
 <body>
 <header><div class="brand">My<span>Budget</span></div><small>PREMIUM FINANCE</small></header>
+
 <nav>
 <button class="active" onclick="tab('home',this)">Home</button>
 <button onclick="tab('moves',this)">Movimenti</button>
@@ -43,7 +44,9 @@ label{color:#bbb;font-size:13px}
 <button onclick="tab('stats',this)">Statistiche</button>
 <button onclick="tab('settings',this)">Altro</button>
 </nav>
+
 <main>
+
 <section id="home" class="active">
 <h2>Panoramica</h2>
 <div class="card"><small>Patrimonio disponibile</small><div class="big" id="total"></div></div>
@@ -93,7 +96,10 @@ label{color:#bbb;font-size:13px}
 <section id="categories">
 <h2>Categorie</h2>
 <div class="card">
-<select id="categoryType"><option value="expense">Uscita</option><option value="income">Entrata</option></select>
+<select id="categoryType">
+<option value="expense">Uscita</option>
+<option value="income">Entrata</option>
+</select>
 <input id="categoryName" placeholder="Nome categoria">
 <button class="primary" onclick="addCategory()">Aggiungi categoria</button>
 </div>
@@ -140,141 +146,478 @@ label{color:#bbb;font-size:13px}
 
 <section id="settings">
 <h2>Impostazioni</h2>
+
 <div class="card">
 <h3>Backup</h3>
 <button class="primary" onclick="backup()">Esporta backup JSON</button>
 <input type="file" id="backupFile" accept=".json">
 <button onclick="restore()">Ripristina backup</button>
 </div>
-<div class="card"><button onclick="resetData()">Azzera dati</button></div>
+
+<div class="card">
+<h3>Gestione dati</h3>
+<p class="muted">Puoi eliminare soltanto entrate e uscite oppure azzerare completamente MyBudget.</p>
+<button class="red" style="width:100%;margin-bottom:10px" onclick="deleteIncomeExpenses()">Elimina entrate e uscite</button>
+<button class="red" style="width:100%" onclick="resetData()">Azzera tutti i dati</button>
+</div>
 </section>
+
 </main>
+
 <script>
 const KEY='mybudget_premium_final_v1';
-let data;
-const initial={
+
+function createInitial(){
+return {
 accounts:[{id:1,name:'Conto principale',opening:0}],
-transactions:[],categories:{
+transactions:[],
+categories:{
 income:['Stipendio','Regali','Extra'],
 expense:['Casa','Alimentari','Trasporti','Svago','Bollette','Altro']
-},reminders:[],budgets:[],goals:[]
+},
+reminders:[],
+budgets:[],
+goals:[]
 };
-try{data=JSON.parse(localStorage.getItem(KEY))||initial}catch(e){data=initial}
-data={...initial,...data};
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function money(n){return Number(n||0).toLocaleString('it-IT',{style:'currency',currency:'EUR'})}
-function id(){return Date.now()+Math.floor(Math.random()*1000)}
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+}
+
+let initial=createInitial();
+let data;
+
+try{
+data=JSON.parse(localStorage.getItem(KEY))||createInitial();
+}catch(e){
+data=createInitial();
+}
+
+data={
+...createInitial(),
+...data,
+accounts:Array.isArray(data.accounts)?data.accounts:createInitial().accounts,
+transactions:Array.isArray(data.transactions)?data.transactions:[],
+reminders:Array.isArray(data.reminders)?data.reminders:[],
+budgets:Array.isArray(data.budgets)?data.budgets:[],
+goals:Array.isArray(data.goals)?data.goals:[],
+categories:{
+income:Array.isArray(data.categories?.income)?data.categories.income:createInitial().categories.income,
+expense:Array.isArray(data.categories?.expense)?data.categories.expense:createInitial().categories.expense
+}
+};
+
+function save(){
+try{
+localStorage.setItem(KEY,JSON.stringify(data));
+render();
+}catch(e){
+alert('Errore nel salvataggio dei dati.');
+}
+}
+
+function money(n){
+return Number(n||0).toLocaleString('it-IT',{
+style:'currency',
+currency:'EUR'
+});
+}
+
+function id(){
+return Date.now()+Math.floor(Math.random()*1000);
+}
+
+function safe(s){
+return String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+}
+
 function balance(aid){
 let a=data.accounts.find(x=>Number(x.id)===Number(aid));
 if(!a)return 0;
+
 return Number(a.opening||0)+data.transactions.reduce((s,t)=>{
-if(t.type==='transfer'){if(t.from==aid)s-=t.amount;if(t.to==aid)s+=t.amount}
-else if(t.accountId==aid)s+=t.type==='income'?Number(t.amount):-Number(t.amount);
-return s},0)
+if(t.type==='transfer'){
+if(t.from==aid)s-=Number(t.amount);
+if(t.to==aid)s+=Number(t.amount);
+}else if(t.accountId==aid){
+s+=t.type==='income'?Number(t.amount):-Number(t.amount);
 }
-function total(){return data.accounts.reduce((s,a)=>s+balance(a.id),0)}
+return s;
+},0);
+}
+
+function total(){
+return data.accounts.reduce((s,a)=>s+balance(a.id),0);
+}
+
 function tab(name,btn){
 document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
 document.getElementById(name).classList.add('active');
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');render()
+btn.classList.add('active');
+render();
 }
+
 function tabByName(name){
-let b=[...document.querySelectorAll('nav button')].find(x=>x.getAttribute('onclick')?.includes("'"+name+"'"));
-if(b)tab(name,b)
+let b=[...document.querySelectorAll('nav button')].find(x=>
+x.getAttribute('onclick')?.includes("'"+name+"'")
+);
+if(b)tab(name,b);
 }
+
 function addMove(type){
-let desc=prompt('Descrizione:');if(!desc)return;
+let desc=prompt('Descrizione:');
+if(!desc)return;
+
 let amount=Number(prompt('Importo €:'));
-if(!Number.isFinite(amount)||amount<=0)return alert('Importo non valido');
-let accountId=Number(prompt('ID conto:\n'+data.accounts.map(a=>a.id+' - '+a.name).join('\n'),data.accounts[0].id));
-if(!data.accounts.some(a=>a.id===accountId))return alert('Conto non valido');
-if(type==='expense'&&balance(accountId)<amount)return alert('Saldo insufficiente');
+if(!Number.isFinite(amount)||amount<=0)
+return alert('Importo non valido');
+
+let accountId=Number(prompt(
+'ID conto:\n'+data.accounts.map(a=>a.id+' - '+a.name).join('\n'),
+data.accounts[0].id
+));
+
+if(!data.accounts.some(a=>Number(a.id)===accountId))
+return alert('Conto non valido');
+
+if(type==='expense'&&balance(accountId)<amount)
+return alert('Saldo insufficiente');
+
 let list=data.categories[type]||[];
 let category=prompt('Categoria: '+list.join(', '),list[0]||'Altro')||'Altro';
-data.transactions.unshift({id:id(),type,desc,amount,accountId,category,date:new Date().toISOString().slice(0,10)});
-save()
+
+data.transactions.unshift({
+id:id(),
+type,
+desc,
+amount,
+accountId,
+category,
+date:new Date().toISOString().slice(0,10)
+});
+
+save();
 }
+
 function transfer(){
-let from=Number(document.getElementById('from').value),to=Number(document.getElementById('to').value),amount=Number(document.getElementById('transferAmount').value);
-if(from===to||!from||!to)return alert('Scegli due conti diversi');
-if(amount<=0||!Number.isFinite(amount))return alert('Importo non valido');
-if(balance(from)<amount)return alert('Saldo insufficiente');
-data.transactions.unshift({id:id(),type:'transfer',desc:document.getElementById('transferDesc').value||'Trasferimento',amount,from,to,date:new Date().toISOString().slice(0,10)});
-save();alert('Trasferimento completato')
+let from=Number(document.getElementById('from').value);
+let to=Number(document.getElementById('to').value);
+let amount=Number(document.getElementById('transferAmount').value);
+
+if(from===to||!from||!to)
+return alert('Scegli due conti diversi');
+
+if(amount<=0||!Number.isFinite(amount))
+return alert('Importo non valido');
+
+if(balance(from)<amount)
+return alert('Saldo insufficiente');
+
+data.transactions.unshift({
+id:id(),
+type:'transfer',
+desc:document.getElementById('transferDesc').value||'Trasferimento',
+amount,
+from,
+to,
+date:new Date().toISOString().slice(0,10)
+});
+
+save();
+alert('Trasferimento completato');
 }
+
 function addAccount(){
-let name=document.getElementById('accountName').value.trim(),opening=Number(document.getElementById('opening').value);
-if(!name||!Number.isFinite(opening))return alert('Dati non validi');
-data.accounts.push({id:id(),name,opening});save()
+let name=document.getElementById('accountName').value.trim();
+let opening=Number(document.getElementById('opening').value);
+
+if(!name||!Number.isFinite(opening))
+return alert('Dati non validi');
+
+data.accounts.push({id:id(),name,opening});
+save();
 }
+
 function addCategory(){
-let type=document.getElementById('categoryType').value,name=document.getElementById('categoryName').value.trim();
+let type=document.getElementById('categoryType').value;
+let name=document.getElementById('categoryName').value.trim();
+
 if(!name)return alert('Inserisci un nome');
-if(data.categories[type].includes(name))return alert('Categoria già presente');
-data.categories[type].push(name);save()
+if(data.categories[type].includes(name))
+return alert('Categoria già presente');
+
+data.categories[type].push(name);
+save();
 }
+
 function deleteCategory(type,name){
-if(confirm('Eliminare categoria?')){data.categories[type]=data.categories[type].filter(x=>x!==name);save()}
+if(confirm('Eliminare categoria?')){
+data.categories[type]=data.categories[type].filter(x=>x!==name);
+save();
 }
+}
+
 function addReminder(){
-let name=document.getElementById('reminderName').value.trim(),date=document.getElementById('reminderDate').value;
-if(!name||!date)return alert('Inserisci descrizione e data');
-data.reminders.push({id:id(),name,date,done:false});save()
+let name=document.getElementById('reminderName').value.trim();
+let date=document.getElementById('reminderDate').value;
+
+if(!name||!date)
+return alert('Inserisci descrizione e data');
+
+data.reminders.push({id:id(),name,date,done:false});
+save();
 }
+
 function addBudget(){
-let category=document.getElementById('budgetCategory').value,amount=Number(document.getElementById('budgetAmount').value);
-if(!category||amount<=0)return alert('Dati non validi');
-data.budgets.push({id:id(),category,amount});save()
+let category=document.getElementById('budgetCategory').value;
+let amount=Number(document.getElementById('budgetAmount').value);
+
+if(!category||amount<=0)
+return alert('Dati non validi');
+
+data.budgets.push({id:id(),category,amount});
+save();
 }
+
 function addGoal(){
-let name=document.getElementById('goalName').value.trim(),target=Number(document.getElementById('goalTarget').value);
-if(!name||target<=0)return alert('Dati non validi');
-data.goals.push({id:id(),name,target,saved:0});save()
+let name=document.getElementById('goalName').value.trim();
+let target=Number(document.getElementById('goalTarget').value);
+
+if(!name||target<=0)
+return alert('Dati non validi');
+
+data.goals.push({id:id(),name,target,saved:0});
+save();
 }
+
 function backup(){
-let a=document.createElement('a'),blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-a.href=URL.createObjectURL(blob);a.download='mybudget-backup.json';a.click()
+let a=document.createElement('a');
+let blob=new Blob([JSON.stringify(data,null,2)],{
+type:'application/json'
+});
+a.href=URL.createObjectURL(blob);
+a.download='mybudget-backup.json';
+a.click();
+URL.revokeObjectURL(a.href);
 }
+
 function restore(){
-let f=document.getElementById('backupFile').files[0];if(!f)return alert('Seleziona un file');
-let r=new FileReader();r.onload=()=>{
-try{let d=JSON.parse(r.result);if(!Array.isArray(d.accounts)||!Array.isArray(d.transactions))throw 0;
-data={...initial,...d};save();alert('Backup ripristinato')}
-catch(e){alert('Backup non valido')}
-};r.readAsText(f)
+let f=document.getElementById('backupFile').files[0];
+if(!f)return alert('Seleziona un file');
+
+let r=new FileReader();
+
+r.onload=()=>{
+try{
+let d=JSON.parse(r.result);
+
+if(!Array.isArray(d.accounts)||!Array.isArray(d.transactions))
+throw new Error('Backup non valido');
+
+data={
+...createInitial(),
+...d,
+accounts:d.accounts,
+transactions:d.transactions,
+reminders:Array.isArray(d.reminders)?d.reminders:[],
+budgets:Array.isArray(d.budgets)?d.budgets:[],
+goals:Array.isArray(d.goals)?d.goals:[],
+categories:{
+income:Array.isArray(d.categories?.income)?d.categories.income:createInitial().categories.income,
+expense:Array.isArray(d.categories?.expense)?d.categories.expense:createInitial().categories.expense
 }
+};
+
+save();
+alert('Backup ripristinato');
+}catch(e){
+alert('Backup non valido');
+}
+};
+
+r.readAsText(f);
+}
+
+/* AZZERAMENTO COMPLETO */
 function resetData(){
-if(confirm('Vuoi cancellare tutti i dati?')){data={...initial,accounts:[{id:1,name:'Conto principale',opening:0}]};save()}
+if(!confirm('ATTENZIONE! Vuoi cancellare TUTTI i dati di MyBudget? Questa operazione non può essere annullata.'))
+return;
+
+try{
+localStorage.removeItem(KEY);
+data=createInitial();
+localStorage.setItem(KEY,JSON.stringify(data));
+
+render();
+
+document.getElementById('search').value='';
+document.getElementById('backupFile').value='';
+
+alert('MyBudget è stato azzerato correttamente!');
+}catch(e){
+alert('Non è stato possibile azzerare i dati. Riprova.');
 }
+}
+
+/* ELIMINAZIONE SOLO ENTRATE E USCITE */
+function deleteIncomeExpenses(){
+let count=data.transactions.filter(t=>
+t.type==='income'||t.type==='expense'
+).length;
+
+if(count===0)
+return alert('Non ci sono entrate o uscite da eliminare.');
+
+if(!confirm('Vuoi eliminare tutte le '+count+' entrate e uscite? I trasferimenti, i conti, i budget e gli obiettivi rimarranno.'))
+return;
+
+data.transactions=data.transactions.filter(t=>
+t.type!=='income'&&t.type!=='expense'
+);
+
+save();
+alert('Entrate e uscite eliminate correttamente!');
+}
+
 function render(){
 document.getElementById('total').textContent=money(total());
+
 let now=new Date().toISOString().slice(0,7);
-let inc=data.transactions.filter(t=>t.type==='income'&&t.date?.startsWith(now)).reduce((s,t)=>s+t.amount,0);
-let exp=data.transactions.filter(t=>t.type==='expense'&&t.date?.startsWith(now)).reduce((s,t)=>s+t.amount,0);
+
+let inc=data.transactions
+.filter(t=>t.type==='income'&&t.date?.startsWith(now))
+.reduce((s,t)=>s+Number(t.amount||0),0);
+
+let exp=data.transactions
+.filter(t=>t.type==='expense'&&t.date?.startsWith(now))
+.reduce((s,t)=>s+Number(t.amount||0),0);
+
 document.getElementById('income').textContent=money(inc);
 document.getElementById('expense').textContent=money(exp);
-let html=t=>`<div class="item"><div><b>${safe(t.desc||t.name)}</b><div class="muted">${safe(t.category||t.date||'')}</div></div><b class="${t.type==='income'?'green':t.type==='expense'?'red':''}">${t.type==='income'?'+':t.type==='expense'?'−':'⇄'} ${money(t.amount)}</b></div>`;
-document.getElementById('recent').innerHTML=data.transactions.slice(0,5).map(html).join('');
+
+let html=t=>`
+<div class="item">
+<div>
+<b>${safe(t.desc||t.name)}</b>
+<div class="muted">${safe(t.category||t.date||'')}</div>
+</div>
+<b class="${t.type==='income'?'green':t.type==='expense'?'red':''}">
+${t.type==='income'?'+':t.type==='expense'?'−':'⇄'} ${money(t.amount)}
+</b>
+</div>`;
+
+document.getElementById('recent').innerHTML=
+data.transactions.slice(0,5).map(html).join('');
+
 let q=(document.getElementById('search')?.value||'').toLowerCase();
-document.getElementById('transactions').innerHTML=data.transactions.filter(t=>(t.desc+' '+t.category).toLowerCase().includes(q)).map(html).join('');
-document.getElementById('accountList').innerHTML=data.accounts.map(a=>`<div class="card"><b>${safe(a.name)}</b><div class="big">${money(balance(a.id))}</div></div>`).join('');
-['from','to'].forEach(id=>document.getElementById(id).innerHTML=data.accounts.map(a=>`<option value="${a.id}">${safe(a.name)}</option>`).join(''));
-document.getElementById('incomeCats').innerHTML=data.categories.income.map(c=>`<div class="item">${safe(c)} <button onclick="deleteCategory('income',${JSON.stringify(c)})">Elimina</button></div>`).join('');
-document.getElementById('expenseCats').innerHTML=data.categories.expense.map(c=>`<div class="item">${safe(c)} <button onclick="deleteCategory('expense',${JSON.stringify(c)})">Elimina</button></div>`).join('');
-document.getElementById('budgetCategory').innerHTML=data.categories.expense.map(c=>`<option>${safe(c)}</option>`).join('');
-document.getElementById('reminderList').innerHTML=data.reminders.map(r=>`<div class="item"><span>${safe(r.name)} · ${safe(r.date)}</span><button onclick="rDone(${r.id})">${r.done?'Fatto':'Completa'}</button></div>`).join('');
-document.getElementById('budgetList').innerHTML=data.budgets.map(b=>`<div class="card">${safe(b.category)} · ${money(b.amount)}</div>`).join('');
-document.getElementById('goalList').innerHTML=data.goals.map(g=>`<div class="card">${safe(g.name)} · ${money(g.saved)} / ${money(g.target)}<button onclick="goalUpdate(${g.id})">Aggiorna</button></div>`).join('');
-document.getElementById('allIncome').textContent=money(data.transactions.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0));
-document.getElementById('allExpense').textContent=money(data.transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0));
-let cats={};data.transactions.filter(t=>t.type==='expense').forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);
-document.getElementById('statsCategories').innerHTML=Object.entries(cats).map(([k,v])=>`<p>${safe(k)} · ${money(v)}</p>`).join('');
+
+document.getElementById('transactions').innerHTML=
+data.transactions.filter(t=>
+((t.desc||'')+' '+(t.category||'')).toLowerCase().includes(q)
+).map(html).join('');
+
+document.getElementById('accountList').innerHTML=
+data.accounts.map(a=>`
+<div class="card">
+<b>${safe(a.name)}</b>
+<div class="big">${money(balance(a.id))}</div>
+</div>`).join('');
+
+['from','to'].forEach(id=>{
+document.getElementById(id).innerHTML=
+data.accounts.map(a=>
+`<option value="${a.id}">${safe(a.name)}</option>`
+).join('');
+});
+
+document.getElementById('incomeCats').innerHTML=
+data.categories.income.map(c=>`
+<div class="item">
+${safe(c)}
+<button onclick="deleteCategory('income',${JSON.stringify(c)})">Elimina</button>
+</div>`).join('');
+
+document.getElementById('expenseCats').innerHTML=
+data.categories.expense.map(c=>`
+<div class="item">
+${safe(c)}
+<button onclick="deleteCategory('expense',${JSON.stringify(c)})">Elimina</button>
+</div>`).join('');
+
+document.getElementById('budgetCategory').innerHTML=
+data.categories.expense.map(c=>
+`<option>${safe(c)}</option>`
+).join('');
+
+document.getElementById('reminderList').innerHTML=
+data.reminders.map(r=>`
+<div class="item">
+<span>${safe(r.name)} · ${safe(r.date)}</span>
+<button onclick="rDone(${r.id})">${r.done?'Fatto':'Completa'}</button>
+</div>`).join('');
+
+document.getElementById('budgetList').innerHTML=
+data.budgets.map(b=>`
+<div class="card">${safe(b.category)} · ${money(b.amount)}</div>
+`).join('');
+
+document.getElementById('goalList').innerHTML=
+data.goals.map(g=>`
+<div class="card">
+${safe(g.name)} · ${money(g.saved)} / ${money(g.target)}
+<button onclick="goalUpdate(${g.id})">Aggiorna</button>
+</div>`).join('');
+
+document.getElementById('allIncome').textContent=
+money(data.transactions
+.filter(t=>t.type==='income')
+.reduce((s,t)=>s+Number(t.amount||0),0));
+
+document.getElementById('allExpense').textContent=
+money(data.transactions
+.filter(t=>t.type==='expense')
+.reduce((s,t)=>s+Number(t.amount||0),0));
+
+let cats={};
+
+data.transactions
+.filter(t=>t.type==='expense')
+.forEach(t=>{
+cats[t.category]=(cats[t.category]||0)+Number(t.amount||0);
+});
+
+document.getElementById('statsCategories').innerHTML=
+Object.entries(cats).map(([k,v])=>
+`<p>${safe(k)} · ${money(v)}</p>`
+).join('');
 }
-function rDone(rid){let r=data.reminders.find(x=>x.id===rid);if(r){r.done=!r.done;save()}}
-function goalUpdate(gid){let g=data.goals.find(x=>x.id===gid);let n=Number(prompt('Risparmi accumulati',g.saved));if(n>=0){g.saved=n;save()}}
+
+function rDone(rid){
+let r=data.reminders.find(x=>x.id===rid);
+if(r){
+r.done=!r.done;
+save();
+}
+}
+
+function goalUpdate(gid){
+let g=data.goals.find(x=>x.id===gid);
+if(!g)return;
+
+let n=Number(prompt('Risparmi accumulati',g.saved));
+
+if(Number.isFinite(n)&&n>=0){
+g.saved=n;
+save();
+}
+}
+
 render();
 </script>
 </body>
 </html>
+
