@@ -3,259 +3,277 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102f25">
+<meta name="theme-color" content="#101010">
 <title>MyBudget Premium</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6f3;color:#17231c;font-family:Arial,sans-serif}
-header{background:#102f25;color:white;padding:22px;border-radius:0 0 22px 22px}
-header h1{margin:0;font-size:25px}
-header p{color:#c6dfd0;margin:5px 0}
-main{max-width:650px;margin:auto;padding:16px}
-.card{background:white;border-radius:17px;padding:17px;margin:12px 0;box-shadow:0 3px 14px #0000000a}
-.balance{font-size:32px;font-weight:bold;margin:10px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{border:0;border-radius:11px;padding:12px;background:#1d6045;color:white;font-weight:bold;cursor:pointer}
-button.dark{background:#102f25}
-button.red{background:#b83232}
-input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0 12px;font-size:15px}
-label{font-size:13px;font-weight:bold}
-h2{font-size:18px;margin:0 0 12px}
-small{color:#758078}
-.item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:12px 0;gap:8px}
-.item:last-child{border:0}
-.amount{font-weight:bold}
-.in{color:#16834d}.out{color:#c33}
-.bar{height:13px;background:#e8eee9;border-radius:20px;overflow:hidden}
-.bar div{height:100%;background:#1d6045}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
-nav button{font-size:12px;padding:11px 3px;background:#dfe9e2;color:#102f25}
-nav button.active{background:#102f25;color:white}
-section{display:none}
-section.active{display:block}
-.chart{display:flex;align-items:end;gap:9px;height:120px}
-.month{flex:1;text-align:center;font-size:11px;color:#667}
-.columns{height:90px;display:flex;align-items:end;justify-content:center;gap:3px}
-.columns i{width:13px;border-radius:4px 4px 0 0;background:#1d6045}
-.columns i:last-child{background:#d49b48}
+body{margin:0;background:#101010;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:20px;background:#171717}
+.brand{font-size:26px;font-weight:bold}.brand span{color:#39d98a}
+small{color:#aaa}
+nav{display:flex;overflow-x:auto;background:#171717;padding:10px;gap:7px;position:sticky;top:0}
+button{border:0;border-radius:10px;padding:12px;background:#292929;color:white;font-weight:bold}
+nav button.active,.primary{background:#27b878;color:#07140d}
+main{padding:16px;max-width:850px;margin:auto}
+section{display:none}section.active{display:block}
+.card{background:#1b1b1b;padding:16px;border-radius:14px;margin-bottom:12px}
+.big{font-size:29px;font-weight:bold;color:#40db91;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;background:#292929;color:white;border:1px solid #444;border-radius:9px}
+label{color:#bbb;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.item{padding:12px 0;border-bottom:1px solid #333;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.green{color:#42d991}.red{color:#ff7373}.muted{color:#999;font-size:13px}
+.bar{height:10px;background:#333;border-radius:10px;margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:#32cf87}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-<h1>◈ MyBudget Premium</h1>
-<p>Il tuo denaro, sotto controllo.</p>
-</header>
-<main>
+<header><div class="brand">My<span>Budget</span></div><small>PREMIUM FINANCE</small></header>
 <nav>
 <button class="active" onclick="tab('home',this)">Home</button>
-<button onclick="tab('mov',this)">Movimenti</button>
+<button onclick="tab('moves',this)">Movimenti</button>
+<button onclick="tab('accounts',this)">Conti</button>
+<button onclick="tab('transfer',this)">Trasferimenti</button>
+<button onclick="tab('categories',this)">Categorie</button>
+<button onclick="tab('reminders',this)">Promemoria</button>
 <button onclick="tab('budget',this)">Budget</button>
-<button onclick="tab('save',this)">Risparmi</button>
+<button onclick="tab('savings',this)">Risparmi</button>
+<button onclick="tab('stats',this)">Statistiche</button>
+<button onclick="tab('settings',this)">Altro</button>
 </nav>
-
+<main>
 <section id="home" class="active">
-<div class="card">
-<small>PATRIMONIO DISPONIBILE</small>
-<div class="balance" id="balance">€ 0,00</div>
+<h2>Panoramica</h2>
+<div class="card"><small>Patrimonio disponibile</small><div class="big" id="total"></div></div>
 <div class="grid">
-<div><small>Entrate</small><h2 class="in" id="income">€ 0,00</h2></div>
-<div><small>Uscite</small><h2 class="out" id="expense">€ 0,00</h2></div>
+<div class="card">Entrate del mese<h2 class="green" id="income"></h2></div>
+<div class="card">Uscite del mese<h2 class="red" id="expense"></h2></div>
 </div>
+<div class="actions">
+<button class="primary" onclick="addMove('income')">+ Entrata</button>
+<button onclick="addMove('expense')">− Uscita</button>
+<button onclick="tabByName('transfer')">⇄ Trasferimento</button>
 </div>
+<div class="card"><h3>Ultimi movimenti</h3><div id="recent"></div></div>
+</section>
+
+<section id="moves">
+<h2>Movimenti</h2>
+<input id="search" placeholder="Cerca movimento..." oninput="render()">
+<div class="actions">
+<button class="primary" onclick="addMove('income')">+ Entrata</button>
+<button onclick="addMove('expense')">− Uscita</button>
+</div>
+<div id="transactions"></div>
+</section>
+
+<section id="accounts">
+<h2>I miei conti</h2>
 <div class="card">
-<h2>Nuovo movimento</h2>
-<label>Tipo</label>
-<select id="type">
-<option value="in">Entrata</option>
-<option value="out">Uscita</option>
-<option value="transfer">Trasferimento</option>
-</select>
-<label>Descrizione</label>
-<input id="desc" placeholder="Es. Paghetta">
-<label>Categoria</label>
-<input id="cat" placeholder="Es. Generale">
-<label>Importo (€)</label>
-<input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00">
-<button style="width:100%" onclick="add()">Aggiungi movimento</button>
+<label>Nome conto</label><input id="accountName" placeholder="Es. Risparmi">
+<label>Saldo iniziale</label><input id="opening" type="number" value="0">
+<button class="primary" onclick="addAccount()">Aggiungi conto</button>
 </div>
+<div id="accountList"></div>
+</section>
+
+<section id="transfer">
+<h2>Trasferimento</h2>
 <div class="card">
-<h2>Ultimi 6 mesi</h2>
-<div class="chart" id="chart"></div>
-<small>Verde: entrate · Arancione: uscite</small>
+<label>Descrizione</label><input id="transferDesc" placeholder="Spostamento denaro">
+<label>Importo</label><input id="transferAmount" type="number" step=".01">
+<label>Da conto</label><select id="from"></select>
+<label>A conto</label><select id="to"></select>
+<button class="primary" onclick="transfer()">Conferma trasferimento</button>
 </div>
 </section>
 
-<section id="mov">
+<section id="categories">
+<h2>Categorie</h2>
 <div class="card">
-<h2>Tutti i movimenti</h2>
-<div id="list"></div>
+<select id="categoryType"><option value="expense">Uscita</option><option value="income">Entrata</option></select>
+<input id="categoryName" placeholder="Nome categoria">
+<button class="primary" onclick="addCategory()">Aggiungi categoria</button>
 </div>
+<div class="card"><h3>Entrate</h3><div id="incomeCats"></div></div>
+<div class="card"><h3>Uscite</h3><div id="expenseCats"></div></div>
+</section>
+
+<section id="reminders">
+<h2>Promemoria</h2>
+<div class="card">
+<label>Descrizione</label><input id="reminderName" placeholder="Es. Pagare bolletta">
+<label>Data</label><input id="reminderDate" type="date">
+<button class="primary" onclick="addReminder()">Crea promemoria</button>
+</div>
+<div id="reminderList"></div>
 </section>
 
 <section id="budget">
+<h2>Budget</h2>
 <div class="card">
-<h2>Budget mensile</h2>
-<label>Limite mensile uscite (€)</label>
-<input id="limit" type="number" min="0" placeholder="Es. 200">
-<button onclick="saveLimit()">Salva budget</button>
-<h2 style="margin-top:20px" id="budgetText">€ 0 / € 0</h2>
-<div class="bar"><div id="budgetBar" style="width:0%"></div></div>
+<select id="budgetCategory"></select>
+<input id="budgetAmount" type="number" placeholder="Limite mensile €">
+<button class="primary" onclick="addBudget()">Crea budget</button>
 </div>
+<div id="budgetList"></div>
 </section>
 
-<section id="save">
+<section id="savings">
+<h2>Risparmi</h2>
 <div class="card">
-<h2>Obiettivo risparmio</h2>
-<label>Nome obiettivo</label>
-<input id="goalName" placeholder="Es. Nuovo computer">
-<label>Somma obiettivo (€)</label>
-<input id="goalTarget" type="number" min="0" placeholder="500">
-<label>Somma risparmiata (€)</label>
-<input id="goalCurrent" type="number" min="0" placeholder="0">
-<button onclick="saveGoal()">Salva obiettivo</button>
-<h2 id="goalText" style="margin-top:20px">Nessun obiettivo</h2>
-<div class="bar"><div id="goalBar" style="width:0%"></div></div>
+<input id="goalName" placeholder="Nome obiettivo">
+<input id="goalTarget" type="number" placeholder="Obiettivo €">
+<button class="primary" onclick="addGoal()">Crea obiettivo</button>
 </div>
+<div id="goalList"></div>
 </section>
 
+<section id="stats">
+<h2>Statistiche</h2>
+<div class="card"><h3>Entrate totali</h3><div id="allIncome"></div></div>
+<div class="card"><h3>Uscite totali</h3><div id="allExpense"></div></div>
+<div class="card"><h3>Spese per categoria</h3><div id="statsCategories"></div></div>
+</section>
+
+<section id="settings">
+<h2>Impostazioni</h2>
 <div class="card">
-<h2>Backup e impostazioni</h2>
-<button class="dark" onclick="backup()">Scarica backup</button>
-<input type="file" id="restore" accept=".json,application/json">
+<h3>Backup</h3>
+<button class="primary" onclick="backup()">Esporta backup JSON</button>
+<input type="file" id="backupFile" accept=".json">
 <button onclick="restore()">Ripristina backup</button>
-<button class="red" style="margin-top:10px" onclick="resetData()">Azzera tutti i dati</button>
 </div>
-<p style="text-align:center"><small>MyBudget Premium · I tuoi dati restano sul dispositivo.</small></p>
+<div class="card"><button onclick="resetData()">Azzera dati</button></div>
+</section>
 </main>
-
 <script>
-const KEY='mybudget_premium_v1';
-let data=JSON.parse(localStorage.getItem(KEY)||'null')||{
-moves:[],limit:0,goal:{name:'',target:0,current:0}
+const KEY='mybudget_premium_final_v1';
+let data;
+const initial={
+accounts:[{id:1,name:'Conto principale',opening:0}],
+transactions:[],categories:{
+income:['Stipendio','Regali','Extra'],
+expense:['Casa','Alimentari','Trasporti','Svago','Bollette','Altro']
+},reminders:[],budgets:[],goals:[]
 };
-const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(n);
-const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){
-localStorage.setItem(KEY,JSON.stringify(data));
-render();
+try{data=JSON.parse(localStorage.getItem(KEY))||initial}catch(e){data=initial}
+data={...initial,...data};
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function money(n){return Number(n||0).toLocaleString('it-IT',{style:'currency',currency:'EUR'})}
+function id(){return Date.now()+Math.floor(Math.random()*1000)}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function balance(aid){
+let a=data.accounts.find(x=>Number(x.id)===Number(aid));
+if(!a)return 0;
+return Number(a.opening||0)+data.transactions.reduce((s,t)=>{
+if(t.type==='transfer'){if(t.from==aid)s-=t.amount;if(t.to==aid)s+=t.amount}
+else if(t.accountId==aid)s+=t.type==='income'?Number(t.amount):-Number(t.amount);
+return s},0)
 }
-function totals(){
-let income=0,expense=0;
-data.moves.forEach(m=>{
-if(m.type==='in')income+=m.amount;
-if(m.type==='out')expense+=m.amount;
-});
-return {income,expense,balance:income-expense};
-}
-function add(){
-let amount=Number(document.getElementById('amount').value);
-let desc=document.getElementById('desc').value.trim();
-if(!desc||!Number.isFinite(amount)||amount<=0){
-alert('Inserisci descrizione e importo validi.');
-return;
-}
-data.moves.unshift({
-id:Date.now()+Math.random(),
-type:document.getElementById('type').value,
-desc,cat:document.getElementById('cat').value.trim()||'Generale',
-amount,date:new Date().toISOString()
-});
-['desc','cat','amount'].forEach(id=>document.getElementById(id).value='');
-save();
-}
-function removeMove(id){
-if(!confirm('Eliminare questo movimento?'))return;
-data.moves=data.moves.filter(m=>m.id!==id);
-save();
-}
-function tab(id,btn){
+function total(){return data.accounts.reduce((s,a)=>s+balance(a.id),0)}
+function tab(name,btn){
 document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
+document.getElementById(name).classList.add('active');
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
+btn.classList.add('active');render()
 }
-function saveLimit(){
-data.limit=Math.max(0,Number(document.getElementById('limit').value)||0);
-save();
+function tabByName(name){
+let b=[...document.querySelectorAll('nav button')].find(x=>x.getAttribute('onclick')?.includes("'"+name+"'"));
+if(b)tab(name,b)
 }
-function saveGoal(){
-data.goal={
-name:document.getElementById('goalName').value.trim(),
-target:Math.max(0,Number(document.getElementById('goalTarget').value)||0),
-current:Math.max(0,Number(document.getElementById('goalCurrent').value)||0)
-};
-save();
+function addMove(type){
+let desc=prompt('Descrizione:');if(!desc)return;
+let amount=Number(prompt('Importo €:'));
+if(!Number.isFinite(amount)||amount<=0)return alert('Importo non valido');
+let accountId=Number(prompt('ID conto:\n'+data.accounts.map(a=>a.id+' - '+a.name).join('\n'),data.accounts[0].id));
+if(!data.accounts.some(a=>a.id===accountId))return alert('Conto non valido');
+if(type==='expense'&&balance(accountId)<amount)return alert('Saldo insufficiente');
+let list=data.categories[type]||[];
+let category=prompt('Categoria: '+list.join(', '),list[0]||'Altro')||'Altro';
+data.transactions.unshift({id:id(),type,desc,amount,accountId,category,date:new Date().toISOString().slice(0,10)});
+save()
+}
+function transfer(){
+let from=Number(document.getElementById('from').value),to=Number(document.getElementById('to').value),amount=Number(document.getElementById('transferAmount').value);
+if(from===to||!from||!to)return alert('Scegli due conti diversi');
+if(amount<=0||!Number.isFinite(amount))return alert('Importo non valido');
+if(balance(from)<amount)return alert('Saldo insufficiente');
+data.transactions.unshift({id:id(),type:'transfer',desc:document.getElementById('transferDesc').value||'Trasferimento',amount,from,to,date:new Date().toISOString().slice(0,10)});
+save();alert('Trasferimento completato')
+}
+function addAccount(){
+let name=document.getElementById('accountName').value.trim(),opening=Number(document.getElementById('opening').value);
+if(!name||!Number.isFinite(opening))return alert('Dati non validi');
+data.accounts.push({id:id(),name,opening});save()
+}
+function addCategory(){
+let type=document.getElementById('categoryType').value,name=document.getElementById('categoryName').value.trim();
+if(!name)return alert('Inserisci un nome');
+if(data.categories[type].includes(name))return alert('Categoria già presente');
+data.categories[type].push(name);save()
+}
+function deleteCategory(type,name){
+if(confirm('Eliminare categoria?')){data.categories[type]=data.categories[type].filter(x=>x!==name);save()}
+}
+function addReminder(){
+let name=document.getElementById('reminderName').value.trim(),date=document.getElementById('reminderDate').value;
+if(!name||!date)return alert('Inserisci descrizione e data');
+data.reminders.push({id:id(),name,date,done:false});save()
+}
+function addBudget(){
+let category=document.getElementById('budgetCategory').value,amount=Number(document.getElementById('budgetAmount').value);
+if(!category||amount<=0)return alert('Dati non validi');
+data.budgets.push({id:id(),category,amount});save()
+}
+function addGoal(){
+let name=document.getElementById('goalName').value.trim(),target=Number(document.getElementById('goalTarget').value);
+if(!name||target<=0)return alert('Dati non validi');
+data.goals.push({id:id(),name,target,saved:0});save()
 }
 function backup(){
-let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-let a=document.createElement('a');
-a.href=URL.createObjectURL(blob);
-a.download='mybudget-backup.json';
-a.click();
-URL.revokeObjectURL(a.href);
+let a=document.createElement('a'),blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+a.href=URL.createObjectURL(blob);a.download='mybudget-backup.json';a.click()
 }
 function restore(){
-let file=document.getElementById('restore').files[0];
-if(!file){alert('Seleziona un backup.');return;}
-let reader=new FileReader();
-reader.onload=()=>{
-try{
-let d=JSON.parse(reader.result);
-if(!d||!Array.isArray(d.moves)||!d.goal)throw Error();
-data={
-moves:d.moves,limit:Number(d.limit)||0,
-goal:{name:String(d.goal.name||''),target:Number(d.goal.target)||0,current:Number(d.goal.current)||0}
-};
-save();alert('Backup ripristinato!');
-}catch(e){alert('Backup non valido.');}
-};
-reader.readAsText(file);
+let f=document.getElementById('backupFile').files[0];if(!f)return alert('Seleziona un file');
+let r=new FileReader();r.onload=()=>{
+try{let d=JSON.parse(r.result);if(!Array.isArray(d.accounts)||!Array.isArray(d.transactions))throw 0;
+data={...initial,...d};save();alert('Backup ripristinato')}
+catch(e){alert('Backup non valido')}
+};r.readAsText(f)
 }
 function resetData(){
-if(!confirm('Vuoi cancellare definitivamente tutti i dati?'))return;
-data={moves:[],limit:0,goal:{name:'',target:0,current:0}};
-save();
+if(confirm('Vuoi cancellare tutti i dati?')){data={...initial,accounts:[{id:1,name:'Conto principale',opening:0}]};save()}
 }
 function render(){
-let t=totals();
-balance.textContent=money(t.balance);
-income.textContent=money(t.income);
-expense.textContent=money(t.expense);
-list.innerHTML=data.moves.map(m=>`
-<div class="item">
-<div><b>${safe(m.desc)}</b><br><small>${safe(m.cat)} · ${new Date(m.date).toLocaleDateString('it-IT')}</small></div>
-<div style="text-align:right">
-<span class="amount ${m.type==='in'?'in':m.type==='out'?'out':''}">${m.type==='in'?'+':m.type==='out'?'-':''}${money(m.amount)}</span><br>
-<button class="red" style="padding:5px 9px;margin-top:5px" onclick="removeMove(${Number(m.id)})">Elimina</button>
-</div></div>`).join('')||'<small>Nessun movimento presente.</small>';
-limit.value=data.limit||'';
-let spent=t.expense;
-budgetText.textContent=money(spent)+' / '+money(data.limit);
-budgetBar.style.width=(data.limit?Math.min(100,spent/data.limit*100):0)+'%';
-goalName.value=data.goal.name;
-goalTarget.value=data.goal.target||'';
-goalCurrent.value=data.goal.current||'';
-goalText.textContent=data.goal.name?data.goal.name+' · '+money(data.goal.current)+' / '+money(data.goal.target):'Nessun obiettivo';
-goalBar.style.width=(data.goal.target?Math.min(100,data.goal.current/data.goal.target*100):0)+'%';
-drawChart();
+document.getElementById('total').textContent=money(total());
+let now=new Date().toISOString().slice(0,7);
+let inc=data.transactions.filter(t=>t.type==='income'&&t.date?.startsWith(now)).reduce((s,t)=>s+t.amount,0);
+let exp=data.transactions.filter(t=>t.type==='expense'&&t.date?.startsWith(now)).reduce((s,t)=>s+t.amount,0);
+document.getElementById('income').textContent=money(inc);
+document.getElementById('expense').textContent=money(exp);
+let html=t=>`<div class="item"><div><b>${safe(t.desc||t.name)}</b><div class="muted">${safe(t.category||t.date||'')}</div></div><b class="${t.type==='income'?'green':t.type==='expense'?'red':''}">${t.type==='income'?'+':t.type==='expense'?'−':'⇄'} ${money(t.amount)}</b></div>`;
+document.getElementById('recent').innerHTML=data.transactions.slice(0,5).map(html).join('');
+let q=(document.getElementById('search')?.value||'').toLowerCase();
+document.getElementById('transactions').innerHTML=data.transactions.filter(t=>(t.desc+' '+t.category).toLowerCase().includes(q)).map(html).join('');
+document.getElementById('accountList').innerHTML=data.accounts.map(a=>`<div class="card"><b>${safe(a.name)}</b><div class="big">${money(balance(a.id))}</div></div>`).join('');
+['from','to'].forEach(id=>document.getElementById(id).innerHTML=data.accounts.map(a=>`<option value="${a.id}">${safe(a.name)}</option>`).join(''));
+document.getElementById('incomeCats').innerHTML=data.categories.income.map(c=>`<div class="item">${safe(c)} <button onclick="deleteCategory('income',${JSON.stringify(c)})">Elimina</button></div>`).join('');
+document.getElementById('expenseCats').innerHTML=data.categories.expense.map(c=>`<div class="item">${safe(c)} <button onclick="deleteCategory('expense',${JSON.stringify(c)})">Elimina</button></div>`).join('');
+document.getElementById('budgetCategory').innerHTML=data.categories.expense.map(c=>`<option>${safe(c)}</option>`).join('');
+document.getElementById('reminderList').innerHTML=data.reminders.map(r=>`<div class="item"><span>${safe(r.name)} · ${safe(r.date)}</span><button onclick="rDone(${r.id})">${r.done?'Fatto':'Completa'}</button></div>`).join('');
+document.getElementById('budgetList').innerHTML=data.budgets.map(b=>`<div class="card">${safe(b.category)} · ${money(b.amount)}</div>`).join('');
+document.getElementById('goalList').innerHTML=data.goals.map(g=>`<div class="card">${safe(g.name)} · ${money(g.saved)} / ${money(g.target)}<button onclick="goalUpdate(${g.id})">Aggiorna</button></div>`).join('');
+document.getElementById('allIncome').textContent=money(data.transactions.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0));
+document.getElementById('allExpense').textContent=money(data.transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0));
+let cats={};data.transactions.filter(t=>t.type==='expense').forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);
+document.getElementById('statsCategories').innerHTML=Object.entries(cats).map(([k,v])=>`<p>${safe(k)} · ${money(v)}</p>`).join('');
 }
-function drawChart(){
-let html='';
-for(let i=5;i>=0;i--){
-let d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);
-let key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-let a=0,b=0;
-data.moves.forEach(m=>{
-if(String(m.date).slice(0,7)===key){
-if(m.type==='in')a+=m.amount;
-if(m.type==='out')b+=m.amount;
-}
-});
-let max=Math.max(a,b,1);
-html+=`<div class="month"><div class="columns"><i style="height:${a/max*85}px"></i><i style="height:${b/max*85}px"></i></div>${d.toLocaleDateString('it-IT',{month:'short'})}</div>`;
-}
-chart.innerHTML=html;
-}
+function rDone(rid){let r=data.reminders.find(x=>x.id===rid);if(r){r.done=!r.done;save()}}
+function goalUpdate(gid){let g=data.goals.find(x=>x.id===gid);let n=Number(prompt('Risparmi accumulati',g.saved));if(n>=0){g.saved=n;save()}}
 render();
 </script>
 </body>
